@@ -1,0 +1,2 @@
+Keep public static assets (such as logo.svg, hero-video.mp4, and favicons) in this folder.
+Use `withBasePath('/asset-name.ext')` from `@/lib/basePath` when referencing public assets so URLs work both locally at `/` and under a GitHub Pages repository subpath.
