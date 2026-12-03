@@ -260,3 +260,133 @@ body {
 .marquee-paused {
   animation-play-state: paused !important;
 }
+
+/* ───────────────────────── First-load intro ─────────────────────────
+   Timeline (~2.8s): glow + emblem rise (0–0.9s) → light sweep & wordmark
+   (0.7–1.7s) → overlay fades out (2.1–2.8s). Pure CSS so it always leaves,
+   even before hydration; html.intro-seen hides it on reloads this session. */
+
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #120a22 0%, #07060d 42%, #020205 100%);
+  animation: intro-exit 0.7s var(--ease-lux) 2.1s forwards;
+}
+html.intro-seen .intro-loader { display: none; }
+
+.intro-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(70vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(124, 58, 237, 0.32), rgba(99, 102, 241, 0.12) 55%, transparent 75%);
+  transform: translate(-50%, -55%) scale(0.6);
+  opacity: 0;
+  animation:
+    intro-glow-in 1.1s var(--ease-lux) 0.05s forwards,
+    intro-glow-out 0.7s var(--ease-lux) 2.1s forwards;
+}
+
+.intro-emblem-wrap {
+  position: relative;
+  width: clamp(120px, 22vw, 190px);
+  aspect-ratio: 1;
+  opacity: 0;
+  animation:
+    intro-emblem-in 0.95s var(--ease-lux) 0.1s forwards,
+    intro-emblem-out 0.7s var(--ease-lux) 2.1s forwards;
+}
+.intro-emblem {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 28px rgba(124, 58, 237, 0.55));
+  user-select: none;
+}
+.intro-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.9) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mix-blend-mode: screen;
+  animation: intro-shine 0.9s ease-in-out 0.85s forwards;
+}
+
+.intro-wordmark {
+  position: relative;
+  margin-top: 2rem;
+  font-size: clamp(0.85rem, 2.2vw, 1.1rem);
+  color: #e9e7f5;
+  letter-spacing: 0.9em;
+  text-indent: 0.9em; /* balances trailing letter-spacing so it stays centred */
+  opacity: 0;
+  animation: intro-wordmark 1s var(--ease-lux) 0.7s forwards;
+}
+
+.intro-bar {
+  position: relative;
+  margin-top: 1.4rem;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(90deg, transparent, #a78bfa, #ffffff, #6366f1, transparent);
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.8);
+  animation: intro-bar 1.6s var(--ease-lux) 0.4s forwards;
+}
+
+@keyframes intro-exit {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes intro-glow-in {
+  to { opacity: 1; transform: translate(-50%, -55%) scale(1); }
+}
+@keyframes intro-glow-out {
+  from { opacity: 1; transform: translate(-50%, -55%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -55%) scale(1.5); }
+}
+@keyframes intro-emblem-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.82); filter: blur(10px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes intro-emblem-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.14); }
+}
+@keyframes intro-shine {
+  from { background-position: 160% 0; }
+  to { background-position: -60% 0; }
+}
+@keyframes intro-wordmark {
+  to { opacity: 1; letter-spacing: 0.45em; text-indent: 0.45em; }
+}
+@keyframes intro-bar {
+  to { width: clamp(80px, 14vw, 140px); }
+}
+
+/* Reduced motion: no movement, just a brief still logo that fades out */
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader { animation: intro-exit 0.4s ease 0.6s forwards; }
+  .intro-glow,
+  .intro-emblem-wrap,
+  .intro-wordmark {
+    animation: none;
+    opacity: 1;
+  }
+  .intro-glow { transform: translate(-50%, -55%); }
+  .intro-wordmark { letter-spacing: 0.45em; text-indent: 0.45em; }
+  .intro-shine,
+  .intro-bar { display: none; }
+}
