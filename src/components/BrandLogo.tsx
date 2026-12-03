@@ -1,30 +1,46 @@
 import Link from "next/link";
+import { withBasePath } from "@/lib/basePath";
 
 interface BrandLogoProps {
   className?: string;
+  size?: "sm" | "md" | "lg";
+  emblemOnly?: boolean;
 }
 
+const SIZE_CLASSES = {
+  sm: "h-7",
+  md: "h-8 sm:h-9",
+  lg: "h-11 sm:h-12",
+};
+
 /**
- * Renders the ORELIX silver-violet wordmark placeholder.
- * When an official logo asset is added to public/, it can be referenced via
- * `withBasePath('/logo.svg')` or `withBasePath('/logo.png')`.
+ * Official ORELIX silver-chrome & electric-violet logo asset.
+ * Uses `withBasePath` so the image resolves both locally at "/" and under
+ * a GitHub Pages repository subpath.
  */
-export default function BrandLogo({ className = "" }: BrandLogoProps) {
+export default function BrandLogo({
+  className = "",
+  size = "md",
+  emblemOnly = false,
+}: BrandLogoProps) {
+  const src = withBasePath(
+    emblemOnly ? "/orelix-emblem.png" : "/orelix-logo.png"
+  );
+
   return (
     <Link
       href="/"
       aria-label="ORELIX Home"
-      className={`group inline-flex items-center gap-2.5 focus:outline-none ${className}`}
+      className={`group relative inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400 ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className="flex h-8 w-8 items-center justify-center rounded-lg border border-violet-500/40 bg-gradient-to-br from-zinc-200/15 via-violet-500/20 to-violet-700/30 shadow-[0_0_20px_rgba(139,92,246,0.28)] transition-transform duration-200 group-hover:scale-105"
-      >
-        <span className="h-2.5 w-2.5 rotate-45 rounded-[2px] bg-gradient-to-tr from-violet-400 to-zinc-100" />
-      </span>
-      <span className="bg-gradient-to-r from-white via-zinc-200 to-violet-400 bg-clip-text text-xl font-extrabold tracking-[0.22em] text-transparent">
-        ORELIX
-      </span>
+      <img
+        src={src}
+        alt="ORELIX"
+        width={emblemOnly ? 204 : 730}
+        height={emblemOnly ? 204 : 191}
+        decoding="async"
+        className={`${SIZE_CLASSES[size]} w-auto select-none object-contain drop-shadow-[0_0_18px_rgba(124,58,237,0.32)] transition-transform duration-300 group-hover:scale-[1.03] group-hover:drop-shadow-[0_0_26px_rgba(129,140,248,0.55)]`}
+      />
     </Link>
   );
 }

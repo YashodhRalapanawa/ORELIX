@@ -1,120 +1,223 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  ArrowUpRight,
+  Bot,
+  Building2,
+  CheckCircle2,
+  Code2,
+  LineChart,
+  MessageCircle,
+  Smartphone,
+} from "lucide-react";
+import SpotlightCard from "@/components/SpotlightCard";
+import {
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/MotionPrimitives";
+import { COMPANY, CORE_SERVICES } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore ORELIX software engineering, AI integration, cloud architecture, and product design services.",
+    "ORELIX solutions: Custom Software Development, Web & Mobile Applications, CRM & ERP Systems, Business Management Systems, and AI & Digital Solutions.",
 };
 
-const SERVICES = [
+const SERVICE_ICONS = {
+  "custom-software": Code2,
+  "web-mobile": Smartphone,
+  "crm-erp": LineChart,
+  "business-management": Building2,
+  "ai-digital": Bot,
+} as const;
+
+const GRID_SPANS = [
+  "lg:col-span-6",
+  "lg:col-span-6",
+  "lg:col-span-4",
+  "lg:col-span-4",
+  "lg:col-span-4",
+];
+
+const ENGAGEMENT_MODELS = [
   {
-    number: "01",
-    title: "Custom Software & Platform Engineering",
-    summary:
-      "End-to-end engineering of web applications, customer portals, and core SaaS platforms built with strict type-safety and modular architecture.",
-    deliverables: [
-      "Full-stack TypeScript & Next.js applications",
-      "High-throughput APIs & GraphQL/REST gateways",
-      "Real-time collaboration & streaming interfaces",
-    ],
+    tier: "DISCOVERY",
+    title: "Solution Blueprint",
+    cadence: "Fast Consultation",
+    description:
+      "Turn your business idea into a clear architecture, feature scope, timeline, and investment plan before development begins.",
   },
   {
-    number: "02",
-    title: "AI Systems & Intelligent Automation",
-    summary:
-      "Applied AI engineering that moves beyond prototypes into deterministic, observable, and cost-controlled production workflows.",
-    deliverables: [
-      "Retrieval-Augmented Generation (RAG) & knowledge graphs",
-      "Multi-step agent orchestration & tool integration",
-      "Evaluation harnesses, guardrails, and telemetry",
-    ],
+    tier: "MOST POPULAR",
+    title: "End-to-End Product Build",
+    cadence: "Concept to Launch",
+    description:
+      "Full design and engineering ownership for your custom software, web & mobile application, or CRM/ERP platform with weekly demos.",
+    featured: true,
   },
   {
-    number: "03",
-    title: "Cloud Infrastructure & DevSecOps",
-    summary:
-      "Resilient cloud-native deployments with automated CI/CD, zero-downtime releases, and deep infrastructure observability.",
-    deliverables: [
-      "Containerized microservices & serverless compute",
-      "Infrastructure as Code (Terraform / Pulumi)",
-      "Performance auditing & security hardening",
-    ],
-  },
-  {
-    number: "04",
-    title: "Product Architecture & Design Systems",
-    summary:
-      "Cohesive UI libraries and technical roadmaps that align engineering execution with crystal-clear user experiences.",
-    deliverables: [
-      "Component libraries & design tokens",
-      "Accessibility & Core Web Vitals optimization",
-      "Technical discovery & architecture sprints",
-    ],
+    tier: "LONG-TERM",
+    title: "Dedicated Tech Partner",
+    cadence: "Ongoing Retainer",
+    description:
+      "Continuous feature expansion, AI automation upgrades, maintenance, and priority support as your business scales.",
   },
 ];
 
 export default function ServicesPage() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-      <div className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-          Services
-        </p>
-        <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-          Full-spectrum engineering for complex digital products.
-        </h1>
-        <p className="mt-5 text-lg leading-relaxed text-zinc-300">
-          From initial system architecture to global production scale, ORELIX
-          delivers disciplined software engineering tailored to your domain.
-        </p>
-      </div>
+    <div className="relative overflow-hidden py-20 md:py-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-0 h-[440px] w-[540px] rounded-full bg-violet-600/15 blur-[130px]"
+      />
 
-      <div className="mt-14 grid gap-8 md:grid-cols-2">
-        {SERVICES.map((service) => (
-          <div
-            key={service.number}
-            className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0e0e16] p-8 transition hover:border-violet-500/40"
-          >
-            <div>
-              <span className="font-mono text-xs font-semibold text-violet-400">
-                /{service.number}
-              </span>
-              <h2 className="mt-3 text-2xl font-bold text-white">
-                {service.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                {service.summary}
-              </p>
-            </div>
-
-            <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-xs text-zinc-400">
-              {service.deliverables.map((item) => (
-                <li key={item} className="flex items-center gap-2.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+      <div className="mx-auto max-w-7xl px-6">
+        <Reveal>
+          <div className="max-w-3xl">
+            <p className="font-extended text-[10px] tracking-[0.28em] text-violet-300">
+              OUR SOLUTIONS
+            </p>
+            <h1 className="font-display mt-4 text-4xl font-bold tracking-tight text-chrome-gradient sm:text-6xl">
+              Smart Solutions. Greater Possibilities.
+            </h1>
+            <p className="mt-6 text-lg leading-relaxed text-zinc-300">
+              {COMPANY.hook} We deliver tailored software, mobile &amp; web
+              apps, CRM/ERP ecosystems, business management suites, and AI
+              automation designed for measurable business growth.
+            </p>
           </div>
-        ))}
-      </div>
+        </Reveal>
 
-      <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-violet-500/30 bg-gradient-to-r from-violet-950/30 via-[#0e0e18] to-[#0e0e18] p-8 sm:flex-row sm:items-center">
-        <div>
-          <h3 className="text-xl font-bold text-white">
-            Need a tailored engineering engagement?
-          </h3>
-          <p className="mt-1 text-sm text-zinc-300">
-            Let&apos;s scope your architecture, timeline, and delivery milestones.
-          </p>
+        {/* 5 Core ORELIX Solutions Grid (2 top wide + 3 balanced bottom) */}
+        <StaggerGroup className="mt-16 grid gap-7 lg:grid-cols-12">
+          {CORE_SERVICES.map((service, index) => {
+            const Icon =
+              SERVICE_ICONS[service.id as keyof typeof SERVICE_ICONS];
+            return (
+              <StaggerItem
+                key={service.id}
+                className={GRID_SPANS[index] ?? "lg:col-span-4"}
+              >
+                <SpotlightCard className="flex h-full flex-col justify-between p-8">
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-extended text-xs tracking-[0.24em] text-violet-300">
+                        /{service.number}
+                      </span>
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-violet-500/10 text-violet-300">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                    </div>
+                    <h2 className="font-display mt-6 text-2xl font-bold text-white">
+                      {service.title}
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                      {service.summary}
+                    </p>
+                  </div>
+
+                  <ul className="mt-8 space-y-3 border-t border-white/[0.08] pt-6 text-xs text-zinc-300">
+                    {service.deliverables.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-violet-400"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </SpotlightCard>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
+
+        {/* Engagement Models */}
+        <div className="mt-24">
+          <Reveal>
+            <div className="max-w-2xl">
+              <p className="font-extended text-[10px] tracking-[0.28em] text-violet-300">
+                PARTNERSHIP STRUCTURES
+              </p>
+              <h2 className="font-display mt-3 text-3xl font-bold text-chrome-gradient sm:text-4xl">
+                Flexible engagements built around your goals.
+              </h2>
+            </div>
+          </Reveal>
+
+          <StaggerGroup className="mt-10 grid gap-6 lg:grid-cols-3">
+            {ENGAGEMENT_MODELS.map((model) => (
+              <StaggerItem key={model.title}>
+                <SpotlightCard
+                  className={`flex h-full flex-col justify-between p-8 ${
+                    model.featured
+                      ? "border-violet-400/45 shadow-[0_0_50px_-15px_rgba(124,58,237,0.4)]"
+                      : ""
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-extended text-[10px] tracking-[0.24em] text-violet-300">
+                        {model.tier}
+                      </span>
+                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-zinc-300">
+                        {model.cadence}
+                      </span>
+                    </div>
+                    <h3 className="font-display mt-5 text-2xl font-bold text-white">
+                      {model.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                      {model.description}
+                    </p>
+                  </div>
+                  <Link
+                    href="/contact"
+                    className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-300 transition-colors hover:text-white"
+                  >
+                    <span>Discuss This Option</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </SpotlightCard>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
         </div>
-        <Link
-          href="/contact"
-          className="inline-flex shrink-0 items-center justify-center rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(139,92,246,0.4)] transition hover:bg-violet-500"
-        >
-          Discuss Your Roadmap
-        </Link>
+
+        {/* Bottom Direct Action Strip */}
+        <Reveal delay={0.1}>
+          <SpotlightCard className="mt-20 flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center sm:p-10">
+            <div>
+              <p className="font-extended text-[10px] tracking-[0.24em] text-violet-300">
+                {COMPANY.motto.toUpperCase()}
+              </p>
+              <h3 className="font-display mt-2 text-2xl font-bold text-white">
+                {COMPANY.closingLine}
+              </h3>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact"
+                className="btn-plasma-sheen inline-flex shrink-0 items-center gap-2 rounded-full border border-violet-400/45 bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(124,58,237,0.45)]"
+              >
+                <span>Request a Proposal</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <a
+                href={COMPANY.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-5 py-3 text-sm font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/20"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </SpotlightCard>
+        </Reveal>
       </div>
     </div>
   );
