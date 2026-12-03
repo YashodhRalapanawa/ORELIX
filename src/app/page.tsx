@@ -1,460 +1,420 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Bot,
-  Building2,
-  Code2,
-  LineChart,
+  Headset,
+  Layers,
   MessageCircle,
-  Smartphone,
+  MousePointerClick,
+  ShieldCheck,
   Zap,
 } from "lucide-react";
 import AmbientBackdrop from "@/components/AmbientBackdrop";
+import ExpandingPanels, { type PanelItem } from "@/components/ExpandingPanels";
+import FAQSection from "@/components/FAQ";
+import HeroOrbit from "@/components/HeroOrbit";
+import ProcessTimeline from "@/components/ProcessTimeline";
+import SectionHeading from "@/components/SectionHeading";
 import SpotlightCard from "@/components/SpotlightCard";
 import TechMarquee from "@/components/TechMarquee";
-import {
-  AnimatedMetric,
-  Reveal,
-  StaggerGroup,
-  StaggerItem,
-} from "@/components/MotionPrimitives";
-import { withBasePath } from "@/lib/basePath";
-import { COMPANY, CORE_SERVICES } from "@/lib/company";
+import { KineticHeadline, Magnetic, RotatingWords } from "@/components/Kinetic";
+import { AnimatedMetric, Reveal, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
+import { COMPANY, CORE_SERVICES, INDUSTRIES } from "@/lib/company";
 
-const SERVICE_ICONS = {
-  "custom-software": Code2,
-  "web-mobile": Smartphone,
-  "crm-erp": LineChart,
-  "business-management": Building2,
-  "ai-digital": Bot,
-} as const;
+const SERVICE_PANELS: PanelItem[] = CORE_SERVICES.map((s) => ({
+  id: s.id,
+  number: s.number,
+  label: s.title,
+  title: s.title,
+  highlight: s.highlight,
+  eyebrow: s.tag,
+  description: s.summary,
+  chips: s.stack,
+  href: `/services#${s.id}`,
+  cta: "Explore solution",
+  icon: s.id,
+  accent: s.accent,
+}));
 
-const BENTO_SPANS = [
-  "md:col-span-6",
-  "md:col-span-6",
-  "md:col-span-4",
-  "md:col-span-4",
-  "md:col-span-4",
-];
+const INDUSTRY_PANELS: PanelItem[] = INDUSTRIES.map((ind) => ({
+  id: ind.id,
+  number: ind.number,
+  label: ind.title,
+  title: ind.title,
+  highlight: ind.highlight,
+  eyebrow: ind.tag,
+  description: ind.summary,
+  bullets: ind.builds,
+  href: "/industries",
+  cta: "See what we can build",
+  icon: ind.id,
+  accent: ind.accent,
+}));
 
-const FEATURED_WORK = [
-  {
-    client: "AETHERGRID",
-    category: "CRM & ERP Architecture",
-    title: "Real-Time Operations & Telemetry Core",
-    metric: "-68% Latency",
-    image: "/work-cloud.png",
-  },
-  {
-    client: "VORTEX NEURAL",
-    category: "AI & Digital Solutions",
-    title: "Citation-Backed Multi-Modal Intelligence Suite",
-    metric: "85% Automated",
-    image: "/work-ai.png",
-  },
-  {
-    client: "KINETIX CORE",
-    category: "Business Management System",
-    title: "Enterprise Ledger & Multi-Branch Control Hub",
-    metric: "3× Faster Ops",
-    image: "/work-fintech.png",
-  },
-];
-
-const PROCESS_STEPS = [
-  {
-    step: "01",
-    title: "Vision & Discovery",
-    description:
-      "We map your business idea, operational bottlenecks, and growth roadmap into a crisp, risk-free technical blueprint.",
-  },
-  {
-    step: "02",
-    title: "Custom Engineering",
-    description:
-      "Tailored software, web & mobile apps, CRM/ERP modules, and AI automation built in transparent weekly milestones.",
-  },
-  {
-    step: "03",
-    title: "Luxury Polish & QA",
-    description:
-      "Rigorous testing, responsive precision, and fluid interaction craft so every screen elevates your brand.",
-  },
-  {
-    step: "04",
-    title: "Launch & Growth",
-    description:
-      "Smooth rollout, team onboarding, and long-term technical stewardship built around your ongoing success.",
-  },
-];
+function HoverHint({ text = "Hover a panel to explore" }: { text?: string }) {
+  return (
+    <p className="hidden items-center gap-2 text-xs text-zinc-500 lg:inline-flex">
+      <MousePointerClick className="h-4 w-4 text-violet-400" aria-hidden="true" />
+      {text}
+    </p>
+  );
+}
 
 export default function HomePage() {
-  const emblemSrc = withBasePath("/orelix-emblem.png");
-
   return (
     <div className="relative overflow-hidden">
-      {/* CINEMATIC FULL-BLEED HERO */}
-      <section className="relative flex min-h-[88vh] items-center overflow-hidden pb-24 pt-16 md:pb-32 md:pt-24">
-        <AmbientBackdrop
-          posterPath="/hero-poster.png"
-          videoPath="/hero-video.mp4"
-        />
+      {/* ═══════════ HERO ═══════════ */}
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32 md:pt-36">
+        <AmbientBackdrop posterPath="/hero-poster.png" videoPath="/hero-video.mp4" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="animate-aurora absolute -left-40 top-10 h-[480px] w-[480px] rounded-full bg-violet-700/25 blur-[120px]" />
+          <div className="animate-aurora-slow absolute -right-32 bottom-0 h-[420px] w-[520px] rounded-full bg-indigo-600/20 blur-[120px]" />
+        </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="space-y-8 lg:col-span-7">
-              <Reveal delay={0.04} y={18}>
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-violet-400/30 bg-violet-500/[0.08] px-4 py-1.5 backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-violet-400 shadow-[0_0_12px_rgba(167,139,250,0.95)]" />
-                  <span className="font-extended text-[10px] tracking-[0.26em] text-violet-200">
-                    {COMPANY.motto.toUpperCase()}
+          <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
+              <Reveal y={14}>
+                <div className="liquid-glass inline-flex items-center gap-3 rounded-full py-1.5 pl-3 pr-4">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping-soft absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                   </span>
+                  <span className="text-xs text-zinc-200">Accepting new projects</span>
+                  <span aria-hidden="true" className="hidden h-3 w-px bg-white/20 sm:block" />
+                  <span className="hidden font-extended text-[9px] tracking-[0.24em] text-violet-200 sm:inline">{COMPANY.motto.toUpperCase()}</span>
                 </div>
               </Reveal>
 
-              <Reveal delay={0.12} y={24}>
-                <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]">
-                  <span className="text-chrome-gradient">Smart Solutions.</span>
-                  <br />
-                  <span className="text-plasma-gradient">
-                    Greater Possibilities.
-                  </span>
-                </h1>
-              </Reveal>
+              <KineticHeadline
+                delay={0.15}
+                className="font-display mt-7 text-[2.75rem] font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-[5.2rem]"
+                lines={[
+                  ["Smart Solutions.", "text-chrome-gradient"],
+                  ["Greater Possibilities.", "text-plasma-gradient"],
+                ]}
+              />
 
-              <Reveal delay={0.2} y={20}>
-                <p className="max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-                  {COMPANY.hook} From custom software and mobile apps to CRM,
-                  ERP, and AI-powered systems, ORELIX engineers technology that
-                  works smarter for your business.
+              <Reveal delay={0.45} y={16}>
+                <p className="mt-7 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+                  {COMPANY.hook}
+                </p>
+                <p className="font-display mt-4 text-lg font-semibold text-white sm:text-xl">
+                  We build{" "}
+                  <RotatingWords
+                    className="text-violet-gradient"
+                    words={["custom software.", "web & mobile apps.", "CRM & ERP systems.", "business suites.", "AI automation."]}
+                  />
                 </p>
               </Reveal>
 
-              <Reveal delay={0.28} y={18}>
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link
-                    href="/contact"
-                    className="btn-plasma-sheen group inline-flex items-center gap-2.5 rounded-full border border-violet-400/45 bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_36px_rgba(124,58,237,0.48)] transition-[transform,box-shadow] duration-200 hover:scale-[1.02] hover:shadow-[0_0_48px_rgba(129,140,248,0.68)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
-                  >
-                    <span>Start Your Project</span>
-                    <ArrowUpRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                  <a
-                    href={COMPANY.contact.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-6 py-3.5 text-sm font-semibold text-emerald-200 backdrop-blur-md transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-                  >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>WhatsApp Us</span>
-                  </a>
+              <Reveal delay={0.55} y={16}>
+                <div className="mt-9 flex flex-wrap items-center gap-3">
+                  <Magnetic>
+                    <Link
+                      href="/contact"
+                      className="btn-plasma-sheen group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-7 pr-2.5 text-sm font-semibold text-[#07070d] shadow-[0_0_40px_-6px_rgba(167,139,250,0.6)] transition-shadow hover:shadow-[0_0_56px_-4px_rgba(167,139,250,0.8)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
+                    >
+                      Start Your Project
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 text-white transition-transform duration-300 group-hover:rotate-45">
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </Magnetic>
+                  <Magnetic>
+                    <Link
+                      href="/services"
+                      className="liquid-glass inline-flex items-center gap-2 rounded-full px-7 py-[1.05rem] text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
+                    >
+                      Explore Services
+                    </Link>
+                  </Magnetic>
                 </div>
               </Reveal>
 
-              {/* Animated Executive Metrics Bar */}
-              <Reveal delay={0.36} y={18}>
-                <div className="grid grid-cols-3 gap-6 border-t border-white/[0.1] pt-8 sm:max-w-lg">
-                  <div>
-                    <p className="font-display text-2xl font-bold text-white sm:text-3xl">
-                      <AnimatedMetric target={5} suffix="+" />
-                    </p>
-                    <p className="mt-1 text-xs text-zinc-400">
-                      Core Solution Pillars
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-display text-2xl font-bold text-white sm:text-3xl">
-                      <AnimatedMetric target={99.9} decimals={1} suffix="%" />
-                    </p>
-                    <p className="mt-1 text-xs text-zinc-400">
-                      System Reliability
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-display text-2xl font-bold text-white sm:text-3xl">
-                      <AnimatedMetric target={100} suffix="%" />
-                    </p>
-                    <p className="mt-1 text-xs text-zinc-400">
-                      Tailored to Business
-                    </p>
-                  </div>
-                </div>
+              <Reveal delay={0.65} y={16}>
+                <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-7">
+                  {[
+                    { node: <AnimatedMetric target={5} suffix="+" />, label: "Core solution pillars" },
+                    { node: <AnimatedMetric target={100} suffix="%" />, label: "Tailored to you" },
+                    { node: <AnimatedMetric target={24} suffix="h" />, label: "Response time" },
+                  ].map((m) => (
+                    <div key={m.label}>
+                      <dt className="sr-only">{m.label}</dt>
+                      <dd className="font-display text-2xl font-bold text-white sm:text-3xl">{m.node}</dd>
+                      <dd className="mt-1 text-xs text-zinc-400">{m.label}</dd>
+                    </div>
+                  ))}
+                </dl>
               </Reveal>
             </div>
 
-            {/* Luxury Emblem & Studio Core Monolith */}
             <div className="lg:col-span-5">
-              <Reveal delay={0.22} y={28}>
-                <SpotlightCard className="p-7 sm:p-8">
-                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
-                    <div className="flex items-center gap-2.5">
-                      <span className="h-2 w-2 rounded-full bg-violet-400 shadow-[0_0_12px_rgba(167,139,250,0.9)]" />
-                      <span className="font-extended text-[10px] tracking-[0.22em] text-zinc-300">
-                        ORELIX STUDIO
-                      </span>
-                    </div>
-                    <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
-                      ACCEPTING PROJECTS
-                    </span>
-                  </div>
-
-                  {/* Floating Official Emblem Showcase */}
-                  <div className="relative my-7 flex flex-col items-center justify-center rounded-xl border border-white/[0.07] bg-[#030307] px-6 py-10">
-                    <div
-                      aria-hidden="true"
-                      className="animate-slow-glow pointer-events-none absolute h-36 w-36 rounded-full bg-violet-600/25 blur-3xl"
-                    />
-                    <img
-                      src={emblemSrc}
-                      alt="ORELIX Emblem"
-                      width={204}
-                      height={204}
-                      className="relative z-10 h-24 w-24 object-contain drop-shadow-[0_0_28px_rgba(124,58,237,0.55)] sm:h-28 sm:w-28"
-                    />
-                    <p className="mt-5 font-extended text-[10px] tracking-[0.26em] text-zinc-400">
-                      INNOVATION &bull; PROGRESS &bull; SUCCESS
-                    </p>
-                  </div>
-
-                  <div className="space-y-2.5 font-mono text-xs">
-                    <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.025] px-4 py-2.5">
-                      <span className="text-zinc-400">solutions.suite</span>
-                      <span className="text-violet-300">WEB / MOBILE / AI</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.025] px-4 py-2.5">
-                      <span className="text-zinc-400">enterprise.core</span>
-                      <span className="text-emerald-300">CRM &amp; ERP READY</span>
-                    </div>
-                  </div>
-                </SpotlightCard>
+              <Reveal delay={0.3} y={30}>
+                <HeroOrbit />
               </Reveal>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CAPABILITIES MARQUEE */}
       <TechMarquee />
 
-      {/* OUR SOLUTIONS — 5-PILLAR LUXURY BENTO GRID */}
+      {/* ═══════════ SERVICES — EXPANDING PANELS ═══════════ */}
       <section className="relative py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal>
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div className="max-w-2xl">
-                <p className="font-extended text-[10px] tracking-[0.28em] text-violet-300">
-                  OUR SOLUTIONS
-                </p>
-                <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-chrome-gradient sm:text-5xl">
-                  Technology engineered to make your business work smarter.
-                </h2>
-              </div>
-              <Link
-                href="/services"
-                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-violet-300 transition-colors hover:text-white"
-              >
-                <span>Explore All 5 Solutions</span>
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
+        <div aria-hidden="true" className="pointer-events-none absolute right-0 top-20 h-[400px] w-[500px] rounded-full bg-violet-700/10 blur-[130px]" />
+        <div className="relative mx-auto max-w-7xl px-6">
+          <SectionHeading
+            eyebrow="OUR SOLUTIONS"
+            title={
+              <>
+                Five disciplines,
+                <br />
+                <span className="text-plasma-gradient">one integrated partner.</span>
+              </>
+            }
+            description="From bespoke software to intelligent automation, every solution is engineered to work together, never in isolation."
+            action={<HoverHint />}
+          />
+          <Reveal delay={0.1} className="mt-14">
+            <ExpandingPanels items={SERVICE_PANELS} ariaLabel="ORELIX solutions" />
           </Reveal>
-
-          <StaggerGroup className="mt-14 grid gap-6 md:grid-cols-12">
-            {CORE_SERVICES.map((service, index) => {
-              const Icon =
-                SERVICE_ICONS[service.id as keyof typeof SERVICE_ICONS];
-              return (
-                <StaggerItem
-                  key={service.id}
-                  className={BENTO_SPANS[index] ?? "md:col-span-4"}
-                >
-                  <SpotlightCard className="flex h-full flex-col justify-between p-8">
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] tracking-wider text-violet-300/90">
-                          {service.tag}
-                        </span>
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-violet-500/10 text-violet-300">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </div>
-                      </div>
-                      <h3 className="font-display mt-6 text-2xl font-bold text-white">
-                        {service.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                        {service.summary}
-                      </p>
-                    </div>
-                    <Link
-                      href="/services"
-                      className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-300 transition-colors hover:text-white"
-                    >
-                      <span>View deliverables</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </SpotlightCard>
-                </StaggerItem>
-              );
-            })}
-          </StaggerGroup>
         </div>
       </section>
 
-      <div className="plasma-divider mx-auto max-w-7xl" aria-hidden="true" />
-
-      {/* SELECTED WORK SHOWCASE */}
-      <section className="relative py-24 md:py-32">
+      {/* ═══════════ WHY ORELIX — BENTO ═══════════ */}
+      <section className="relative border-y border-white/[0.06] bg-[#040409] py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-6">
-          <Reveal>
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div className="max-w-2xl">
-                <p className="font-extended text-[10px] tracking-[0.28em] text-violet-300">
-                  SELECTED ENGAGEMENTS
-                </p>
-                <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-chrome-gradient sm:text-5xl">
-                  Flagship systems delivered at scale.
-                </h2>
-              </div>
-              <Link
-                href="/work"
-                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-violet-300 transition-colors hover:text-white"
-              >
-                <span>View Full Portfolio</span>
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
-          </Reveal>
+          <SectionHeading
+            eyebrow="WHY ORELIX"
+            align="center"
+            title={
+              <>
+                Technology that works <span className="text-plasma-gradient">smarter</span> for you.
+              </>
+            }
+          />
 
-          <StaggerGroup className="mt-14 grid gap-7 lg:grid-cols-3">
-            {FEATURED_WORK.map((project) => (
-              <StaggerItem key={project.title}>
-                <Link
-                  href="/work"
-                  className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
-                >
-                  <SpotlightCard className="flex h-full flex-col overflow-hidden">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#04040a]">
-                      <img
-                        src={withBasePath(project.image)}
-                        alt={`${project.client} — ${project.title}`}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#05050b] via-transparent to-transparent opacity-80" />
-                      <span className="absolute right-4 top-4 rounded-full border border-violet-400/40 bg-[#05050c]/80 px-3 py-1 font-mono text-[11px] font-semibold text-violet-200 backdrop-blur-md">
-                        {project.metric}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-1 flex-col justify-between p-7">
-                      <div>
-                        <p className="font-extended text-[10px] tracking-[0.22em] text-zinc-400">
-                          {project.client} &bull; {project.category}
-                        </p>
-                        <h3 className="font-display mt-3 text-xl font-bold text-white transition-colors group-hover:text-violet-200">
-                          {project.title}
-                        </h3>
-                      </div>
-                      <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-300">
-                        <span>Inspect Architecture</span>
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
-                  </SpotlightCard>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </div>
-      </section>
-
-      {/* ENGINEERING PROCESS TIMELINE */}
-      <section className="relative border-t border-white/[0.08] bg-[#040409] py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal>
-            <div className="max-w-2xl">
-              <p className="font-extended text-[10px] tracking-[0.28em] text-violet-300">
-                HOW WE DELIVER
-              </p>
-              <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-chrome-gradient sm:text-5xl">
-                Turning your business vision into reality.
-              </h2>
-            </div>
-          </Reveal>
-
-          <StaggerGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((item) => (
-              <StaggerItem key={item.step}>
-                <div className="obsidian-glass relative h-full rounded-2xl border border-white/[0.08] p-7">
-                  <span className="font-extended text-xs tracking-[0.25em] text-violet-400">
-                    /{item.step}
-                  </span>
-                  <h3 className="font-display mt-5 text-lg font-bold text-white">
-                    {item.title}
+          <StaggerGroup className="mt-14 grid auto-rows-[minmax(220px,auto)] gap-5 md:grid-cols-6 lg:grid-cols-12">
+            {/* Tailored — large */}
+            <StaggerItem className="md:col-span-6 lg:col-span-7 lg:row-span-2">
+              <SpotlightCard className="flex h-full flex-col justify-between overflow-hidden p-8 sm:p-10">
+                <div>
+                  <p className="font-extended text-[9px] tracking-[0.26em] text-violet-300">100% TAILORED</p>
+                  <h3 className="font-display mt-4 max-w-md text-3xl font-bold leading-tight text-white sm:text-4xl">
+                    Built around your business, not a template.
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                    {item.description}
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
+                    Every workflow, screen and report is shaped to how your team actually works, so the software fits on day one and grows with you.
                   </p>
                 </div>
+                {/* mini live dashboard */}
+                <div aria-hidden="true" className="mt-10 rounded-2xl border border-white/10 bg-[#030307]/80 p-5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                    </div>
+                    <span className="font-mono text-[10px] text-emerald-300">● live</span>
+                  </div>
+                  <div className="mt-5 grid grid-cols-3 gap-3">
+                    {[
+                      ["Revenue", "+32%"],
+                      ["Orders", "1,284"],
+                      ["Automation", "86%"],
+                    ].map(([k, v]) => (
+                      <div key={k} className="rounded-xl bg-white/[0.04] p-3">
+                        <p className="text-[10px] text-zinc-500">{k}</p>
+                        <p className="font-display mt-1 text-lg font-bold text-white">{v}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-5 flex h-24 items-end gap-2">
+                    {[40, 65, 50, 80, 60, 95, 70, 88, 75, 100, 82, 92].map((h, i) => (
+                      <span
+                        key={i}
+                        className="animate-bar flex-1 rounded-t-md bg-gradient-to-t from-violet-700/60 to-indigo-400"
+                        style={{ height: `${h}%`, animationDelay: `${i * 0.12}s` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </SpotlightCard>
+            </StaggerItem>
+
+            {/* Weekly demos */}
+            <StaggerItem className="md:col-span-3 lg:col-span-5">
+              <SpotlightCard className="flex h-full flex-col justify-between p-8">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="font-extended text-[9px] tracking-[0.26em] text-violet-300">TRANSPARENT</p>
+                    <h3 className="font-display mt-3 text-2xl font-bold text-white">Weekly live demos</h3>
+                  </div>
+                  <Zap className="h-6 w-6 text-violet-300" aria-hidden="true" />
+                </div>
+                <div aria-hidden="true" className="mt-6 flex items-end gap-2">
+                  {["W1", "W2", "W3", "W4", "W5", "W6"].map((w, i) => (
+                    <div key={w} className="flex flex-1 flex-col items-center gap-2">
+                      <span
+                        className={`h-10 w-full rounded-lg ${i < 4 ? "bg-gradient-to-t from-violet-600 to-indigo-400" : "border border-dashed border-white/15"}`}
+                      />
+                      <span className="font-mono text-[10px] text-zinc-500">{w}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-4 text-sm text-zinc-400">See real progress every week, with no black boxes.</p>
+              </SpotlightCard>
+            </StaggerItem>
+
+            {/* Secure */}
+            <StaggerItem className="md:col-span-3 lg:col-span-5">
+              <SpotlightCard className="relative flex h-full flex-col justify-between overflow-hidden p-8">
+                <div aria-hidden="true" className="absolute -right-8 -top-8 flex h-44 w-44 items-center justify-center">
+                  <span className="animate-ping-soft absolute h-24 w-24 rounded-full border border-violet-400/40" />
+                  <span className="absolute h-32 w-32 rounded-full border border-white/[0.06]" />
+                  <span className="absolute h-44 w-44 rounded-full border border-white/[0.04]" />
+                  <ShieldCheck className="h-12 w-12 text-violet-300" strokeWidth={1.25} />
+                </div>
+                <p className="font-extended text-[9px] tracking-[0.26em] text-violet-300">PROTECTED</p>
+                <div className="mt-16">
+                  <h3 className="font-display text-2xl font-bold text-white">Secure by design</h3>
+                  <p className="mt-2 text-sm text-zinc-400">Role-based access, audit logs and encrypted data from day one.</p>
+                </div>
+              </SpotlightCard>
+            </StaggerItem>
+
+            {[
+              { icon: MessageCircle, k: "DIRECT", t: "24h response", d: "Talk directly to the people building your product." },
+              { icon: Layers, k: "SCALABLE", t: "Grows with you", d: "Architectures that handle one branch or one hundred." },
+              { icon: Headset, k: "PARTNERSHIP", t: "Long-term support", d: "Maintenance, upgrades and priority help after launch." },
+            ].map(({ icon: Icon, k, t, d }) => (
+              <StaggerItem key={t} className="md:col-span-2 lg:col-span-4">
+                <SpotlightCard className="flex h-full flex-col justify-between p-8">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-violet-600/30 to-indigo-600/10 text-violet-200">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="mt-8">
+                    <p className="font-extended text-[9px] tracking-[0.26em] text-violet-300">{k}</p>
+                    <h3 className="font-display mt-2 text-xl font-bold text-white">{t}</h3>
+                    <p className="mt-2 text-sm text-zinc-400">{d}</p>
+                  </div>
+                </SpotlightCard>
               </StaggerItem>
             ))}
           </StaggerGroup>
         </div>
       </section>
 
-      {/* EXECUTIVE CTA BANNER */}
-      <section className="relative py-24 md:py-28">
+      {/* ═══════════ INDUSTRIES — EXPANDING PANELS ═══════════ */}
+      <section className="relative py-24 md:py-32">
+        <div aria-hidden="true" className="pointer-events-none absolute left-0 top-32 h-[400px] w-[500px] rounded-full bg-indigo-700/10 blur-[130px]" />
+        <div className="relative mx-auto max-w-7xl px-6">
+          <SectionHeading
+            eyebrow="INDUSTRIES WE EMPOWER"
+            title={
+              <>
+                Whatever you run,
+                <br />
+                <span className="text-plasma-gradient">we&apos;ll make it smarter.</span>
+              </>
+            }
+            description="See what we can build for your industry, then let's shape it around your business."
+            action={
+              <Link
+                href="/industries"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-violet-300 transition-colors hover:text-white"
+              >
+                Explore all industries
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
+              </Link>
+            }
+          />
+          <Reveal delay={0.1} className="mt-14">
+            <ExpandingPanels items={INDUSTRY_PANELS} ariaLabel="Industries ORELIX builds for" size="lg" />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ═══════════ PROCESS ═══════════ */}
+      <section className="relative border-t border-white/[0.06] bg-[#040409] py-24 md:py-32">
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <SectionHeading
+                eyebrow="HOW WE DELIVER"
+                title={
+                  <>
+                    From idea to launch, <span className="text-plasma-gradient">without the guesswork.</span>
+                  </>
+                }
+                description="A clear, four-stage process with weekly checkpoints, so you always know what is being built and why."
+              />
+              <Reveal delay={0.15}>
+                <Link
+                  href="/contact"
+                  className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-violet-300 transition-colors hover:text-white"
+                >
+                  Book a discovery call
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
+                </Link>
+              </Reveal>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <ProcessTimeline />
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════ FAQ ═══════════ */}
+      <section className="relative py-24 md:py-32">
+        <div aria-hidden="true" className="pointer-events-none absolute left-0 top-1/3 h-[420px] w-[520px] rounded-full bg-violet-700/10 blur-[140px]" />
+        <div className="relative mx-auto max-w-7xl px-6">
+          <FAQSection />
+        </div>
+      </section>
+
+      {/* ═══════════ CTA ═══════════ */}
+      <section className="relative pb-28">
         <div className="mx-auto max-w-7xl px-6">
           <Reveal>
-            <SpotlightCard className="overflow-hidden p-10 text-center sm:p-16">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-0 h-64 w-[520px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-[110px]"
-              />
-              <div className="relative z-10 mx-auto max-w-2xl">
-                <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-1 text-xs font-medium text-violet-200">
-                  <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{COMPANY.motto}</span>
-                </div>
-                <h2 className="font-display mt-6 text-3xl font-bold tracking-tight text-chrome-gradient sm:text-5xl">
-                  Your business deserves technology that works smarter.
+            <div className="glow-border relative overflow-hidden rounded-[36px] bg-[#05050b] px-6 py-20 text-center sm:px-16 sm:py-28">
+              <div aria-hidden="true" className="bg-obsidian-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+              <div aria-hidden="true" className="animate-slow-glow absolute left-1/2 top-1/2 h-72 w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/25 blur-[110px]" />
+              <div className="relative mx-auto max-w-3xl">
+                <p className="font-extended text-[10px] tracking-[0.3em] text-violet-300">{COMPANY.motto.toUpperCase()}</p>
+                <h2 className="font-display mt-6 text-4xl font-bold leading-[1.05] tracking-tight text-chrome-gradient sm:text-6xl">
+                  Let&apos;s build something <span className="text-plasma-gradient">amazing</span> together.
                 </h2>
-                <p className="mt-4 text-base text-zinc-300">
-                  Let&apos;s build something amazing together. Reach out today
-                  for a tailored consultation on your next software system, app,
-                  or AI solution.
+                <p className="mx-auto mt-6 max-w-xl text-base text-zinc-300">
+                  Get a free consultation on your next software system, app or AI solution.
                 </p>
-                <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-                  <Link
-                    href="/contact"
-                    className="btn-plasma-sheen inline-flex items-center gap-2 rounded-full border border-violet-400/45 bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 px-8 py-4 text-sm font-semibold text-white shadow-[0_0_38px_rgba(124,58,237,0.5)] transition-transform duration-200 hover:scale-[1.02]"
-                  >
-                    <span>Start a Conversation</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  <a
-                    href={COMPANY.contact.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-7 py-4 text-sm font-semibold text-emerald-200 transition-colors hover:border-emerald-400/65 hover:bg-emerald-500/20"
-                  >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>Chat on WhatsApp</span>
-                  </a>
+                <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+                  <Magnetic>
+                    <Link
+                      href="/contact"
+                      className="btn-plasma-sheen group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-7 pr-2.5 text-sm font-semibold text-[#07070d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
+                    >
+                      Start a Conversation
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 text-white transition-transform duration-300 group-hover:rotate-45">
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </Magnetic>
+                  <Magnetic>
+                    <a
+                      href={COMPANY.contact.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-7 py-[1.05rem] text-sm font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/20"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      Chat on WhatsApp
+                    </a>
+                  </Magnetic>
                 </div>
               </div>
-            </SpotlightCard>
+            </div>
           </Reveal>
         </div>
       </section>
