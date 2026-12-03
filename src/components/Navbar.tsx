@@ -135,7 +135,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className="btn-plasma-sheen group hidden items-center gap-2 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-[#07070d] transition-[transform,box-shadow] duration-200 hover:shadow-[0_0_32px_rgba(167,139,250,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 md:inline-flex"
+              className="btn-plasma-sheen group hidden items-center gap-2 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-[#07070d] transition-[transform,box-shadow] duration-200 hover:shadow-[0_0_32px_rgba(248,113,113,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 md:inline-flex"
             >
               <span>Start a Project</span>
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 text-white transition-transform duration-300 group-hover:rotate-45">
@@ -172,6 +172,13 @@ export default function Navbar() {
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* Christmas edition: string of lights hung under the nav pill */}
+          <div aria-hidden="true" className="string-lights absolute inset-x-10 top-full h-4 sm:inset-x-16">
+            {Array.from({ length: 18 }, (_, i) => (
+              <span key={i} className={`bulb ${i >= 10 ? "hidden sm:block" : ""}`} />
+            ))}
+          </div>
         </div>
       </header>
 

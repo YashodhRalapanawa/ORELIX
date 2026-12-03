@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, MousePointerClick } from "lucide-react";
+import { ArrowUpRight, MousePointerClick, TreePine } from "lucide-react";
 import AmbientBackdrop from "@/components/AmbientBackdrop";
 import ExpandingPanels, { type PanelItem } from "@/components/ExpandingPanels";
 import FAQSection from "@/components/FAQ";
@@ -59,7 +59,7 @@ export default function HomePage() {
         <AmbientBackdrop posterPath="/hero-poster.png" videoPath="/hero-video.mp4" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="animate-aurora absolute -left-40 top-10 h-[480px] w-[480px] rounded-full bg-violet-700/25 blur-[120px]" />
-          <div className="animate-aurora-slow absolute -right-32 bottom-0 h-[420px] w-[520px] rounded-full bg-indigo-600/20 blur-[120px]" />
+          <div className="animate-aurora-slow absolute -right-32 bottom-0 h-[420px] w-[520px] rounded-full bg-emerald-600/20 blur-[120px]" />
         </div>
         <HeroWatermark />
 
@@ -74,7 +74,10 @@ export default function HomePage() {
                   </span>
                   <span className="text-xs text-zinc-200">Accepting new projects</span>
                   <span aria-hidden="true" className="hidden h-3 w-px bg-white/20 sm:block" />
-                  <span className="hidden font-extended text-[9px] tracking-[0.24em] text-violet-200 sm:inline">{COMPANY.motto.toUpperCase()}</span>
+                  <span className="hidden items-center gap-1.5 font-extended text-[9px] tracking-[0.24em] text-fuchsia-200 sm:inline-flex">
+                    <TreePine className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                    SEASON&apos;S GREETINGS
+                  </span>
                 </div>
               </Reveal>
 
@@ -105,7 +108,7 @@ export default function HomePage() {
                   <Magnetic>
                     <Link
                       href="/contact"
-                      className="btn-plasma-sheen group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-7 pr-2.5 text-sm font-semibold text-[#07070d] shadow-[0_0_40px_-6px_rgba(167,139,250,0.6)] transition-shadow hover:shadow-[0_0_56px_-4px_rgba(167,139,250,0.8)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
+                      className="btn-plasma-sheen group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-7 pr-2.5 text-sm font-semibold text-[#07070d] shadow-[0_0_40px_-6px_rgba(248,113,113,0.6)] transition-shadow hover:shadow-[0_0_56px_-4px_rgba(248,113,113,0.8)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
                     >
                       Start Your Project
                       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 text-white transition-transform duration-300 group-hover:rotate-45">
@@ -173,7 +176,7 @@ export default function HomePage() {
 
       {/* ═══════════ INDUSTRIES — EXPANDING PANELS ═══════════ */}
       <section className="relative py-24 md:py-32">
-        <div aria-hidden="true" className="pointer-events-none absolute left-0 top-32 h-[400px] w-[500px] rounded-full bg-indigo-700/10 blur-[130px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute left-0 top-32 h-[400px] w-[500px] rounded-full bg-emerald-700/10 blur-[130px]" />
         <div className="relative mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow="INDUSTRIES WE EMPOWER"

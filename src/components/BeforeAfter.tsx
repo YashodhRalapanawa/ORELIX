@@ -96,7 +96,7 @@ export default function BeforeAfter() {
         <StaggerGroup className="mt-10 space-y-4">
           {BEFORE_AFTER.map(({ before, after, icon: Icon }, i) => (
             <StaggerItem key={after}>
-              <div className="group relative grid overflow-hidden rounded-3xl border border-white/[0.07] bg-[#06060c] transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-0.5 hover:border-violet-400/30 hover:shadow-[0_30px_70px_-35px_rgba(124,58,237,0.7)] lg:grid-cols-[1fr_76px_1fr]">
+              <div className="group relative grid overflow-hidden rounded-3xl border border-white/[0.07] bg-[#06060c] transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-0.5 hover:border-violet-400/30 hover:shadow-[0_30px_70px_-35px_rgba(220,38,38,0.7)] lg:grid-cols-[1fr_76px_1fr]">
                 {/* TODAY */}
                 <div className="relative flex items-center gap-4 bg-[linear-gradient(90deg,rgba(244,63,94,0.05),transparent_70%)] p-5 sm:p-6">
                   <span aria-hidden="true" className="hidden w-6 shrink-0 font-mono text-[11px] text-zinc-600 sm:block">
@@ -114,7 +114,7 @@ export default function BeforeAfter() {
                 {/* connector */}
                 <div aria-hidden="true" className="relative flex h-10 items-center justify-center lg:h-auto">
                   <span className="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-rose-400/20 via-white/10 to-violet-400/40 lg:inset-x-0" />
-                  <span className="relative flex h-9 w-9 rotate-90 items-center justify-center rounded-full border border-violet-400/30 bg-[#0b0b16] text-violet-300 transition-all duration-500 group-hover:border-violet-300 group-hover:bg-gradient-to-br group-hover:from-violet-600 group-hover:to-indigo-600 group-hover:text-white group-hover:shadow-[0_0_24px_2px_rgba(139,92,246,0.6)] lg:rotate-0">
+                  <span className="relative flex h-9 w-9 rotate-90 items-center justify-center rounded-full border border-violet-400/30 bg-[#0b0b16] text-violet-300 transition-all duration-500 group-hover:border-violet-300 group-hover:bg-gradient-to-br group-hover:from-violet-600 group-hover:to-indigo-600 group-hover:text-white group-hover:shadow-[0_0_24px_2px_rgba(185,28,28,0.6)] lg:rotate-0">
                     <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5" />
                   </span>
                 </div>
@@ -122,7 +122,7 @@ export default function BeforeAfter() {
                 {/* WITH ORELIX */}
                 <div className="btn-plasma-sheen relative flex items-center gap-4 bg-gradient-to-br from-violet-600/[0.16] via-indigo-600/[0.08] to-transparent p-5 sm:p-6">
                   <span className="pointer-events-none absolute inset-y-4 left-0 hidden w-px bg-gradient-to-b from-transparent via-violet-400/50 to-transparent lg:block" />
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.9)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-[0_8px_24px_-8px_rgba(220,38,38,0.9)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <p className="text-sm font-medium leading-relaxed text-white sm:text-[15px]">

@@ -37,7 +37,7 @@ export default function IndustriesPage() {
       {/* ═══════════ HEADER ═══════════ */}
       <section className="relative pb-16 pt-36 md:pt-44">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="animate-aurora absolute -top-28 left-1/3 h-[420px] w-[620px] rounded-full bg-indigo-600/20 blur-[140px]" />
+          <div className="animate-aurora absolute -top-28 left-1/3 h-[420px] w-[620px] rounded-full bg-emerald-600/20 blur-[140px]" />
           <div className="bg-obsidian-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_10%,transparent_65%)]" />
         </div>
         <HeroWatermark size="compact" />

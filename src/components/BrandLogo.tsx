@@ -39,8 +39,20 @@ export default function BrandLogo({
         width={emblemOnly ? 204 : 730}
         height={emblemOnly ? 204 : 191}
         decoding="async"
-        className={`${SIZE_CLASSES[size]} w-auto select-none object-contain drop-shadow-[0_0_18px_rgba(124,58,237,0.32)] transition-transform duration-300 group-hover:scale-[1.03] group-hover:drop-shadow-[0_0_26px_rgba(129,140,248,0.55)]`}
+        className={`${SIZE_CLASSES[size]} w-auto select-none object-contain hue-rotate-[100deg] saturate-[1.15] drop-shadow-[0_0_18px_rgba(220,38,38,0.32)] transition-transform duration-300 group-hover:scale-[1.03] group-hover:drop-shadow-[0_0_26px_rgba(251,191,36,0.55)]`}
       />
+      {/* Christmas edition: a Santa hat perched on the emblem ring */}
+      <svg
+        viewBox="0 0 64 50"
+        aria-hidden="true"
+        className="pointer-events-none absolute -rotate-[16deg] drop-shadow-[0_2px_3px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:-rotate-[24deg]"
+        style={emblemOnly ? { left: "14%", top: "-30%", width: "62%" } : { left: "0%", top: "-42%", width: "17%" }}
+      >
+        <path d="M5 38 C7 19 19 6 35 6 C48 6 56 14 58 28 L53 31 C50 23 46 19 40 21 C42 27 42 32 42 38 Z" fill="#dc2626" />
+        <path d="M35 6 C48 6 56 14 58 28 L53 31 C50 23 46 19 40 21 C38 13 36 9 35 6 Z" fill="#991b1b" opacity="0.55" />
+        <rect x="1" y="35" width="46" height="12" rx="6" fill="#ffffff" />
+        <circle cx="56" cy="32" r="6.5" fill="#ffffff" />
+      </svg>
     </Link>
   );
 }

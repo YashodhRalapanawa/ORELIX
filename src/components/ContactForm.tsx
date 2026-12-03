@@ -26,7 +26,7 @@ function Field({
   optional?: boolean;
 }) {
   const base =
-    "peer w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 pb-2.5 pt-6 text-sm text-white placeholder-transparent transition-[border-color,box-shadow,background-color] focus:border-violet-400/70 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(124,58,237,0.15)] focus:outline-none";
+    "peer w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 pb-2.5 pt-6 text-sm text-white placeholder-transparent transition-[border-color,box-shadow,background-color] focus:border-violet-400/70 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(220,38,38,0.15)] focus:outline-none";
   return (
     <div className="relative">
       {textarea ? (

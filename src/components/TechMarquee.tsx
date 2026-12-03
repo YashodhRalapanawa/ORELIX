@@ -41,7 +41,7 @@ export default function TechMarquee() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rotate-45 bg-gradient-to-tr from-violet-600 to-indigo-300 shadow-[0_0_10px_rgba(124,58,237,0.8)]"
+                  className="h-1.5 w-1.5 rotate-45 bg-gradient-to-tr from-violet-600 to-indigo-300 shadow-[0_0_10px_rgba(220,38,38,0.8)]"
                 />
               </div>
             ))}

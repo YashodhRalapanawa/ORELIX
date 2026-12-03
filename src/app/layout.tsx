@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import IntroLoader from "@/components/IntroLoader";
+import Snowfall from "@/components/Snowfall";
+import ChristmasSky from "@/components/ChristmasSky";
 import { INTRO_HEAD_SCRIPT } from "@/lib/intro";
 import { MotionProvider } from "@/components/MotionPrimitives";
 
@@ -51,6 +53,8 @@ export default function RootLayout({
           </main>
           <Footer />
           <FloatingWhatsApp />
+          <Snowfall />
+          <ChristmasSky />
         </MotionProvider>
         <div className="noise-overlay" aria-hidden="true" />
       </body>

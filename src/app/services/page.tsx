@@ -207,7 +207,7 @@ export default function ServicesPage() {
                 <div
                   className={`relative flex h-full flex-col justify-between rounded-[28px] p-8 sm:p-9 ${
                     m.featured
-                      ? "glow-border bg-gradient-to-b from-violet-950/70 via-[#0a0a14] to-[#06060b] shadow-[0_30px_80px_-30px_rgba(124,58,237,0.6)] lg:-translate-y-4"
+                      ? "glow-border bg-gradient-to-b from-violet-950/70 via-[#0a0a14] to-[#06060b] shadow-[0_30px_80px_-30px_rgba(220,38,38,0.6)] lg:-translate-y-4"
                       : "obsidian-glass border border-white/[0.08]"
                   }`}
                 >
@@ -231,7 +231,7 @@ export default function ServicesPage() {
                     href="/contact"
                     className={`mt-9 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all ${
                       m.featured
-                        ? "btn-plasma-sheen bg-white text-[#07070d] hover:shadow-[0_0_36px_rgba(167,139,250,0.55)]"
+                        ? "btn-plasma-sheen bg-white text-[#07070d] hover:shadow-[0_0_36px_rgba(248,113,113,0.55)]"
                         : "border border-white/15 text-white hover:border-violet-400/60 hover:bg-white/[0.04]"
                     }`}
                   >

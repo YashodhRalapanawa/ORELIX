@@ -24,7 +24,7 @@ export default function HeroWatermark({ size = "hero" }: { size?: keyof typeof S
         alt=""
         width={204}
         height={204}
-        className={`${SIZES[size]} max-w-none select-none object-contain [mask-image:radial-gradient(closest-side,#000_55%,transparent_100%)]`}
+        className={`${SIZES[size]} max-w-none select-none object-contain hue-rotate-[100deg] [mask-image:radial-gradient(closest-side,#000_55%,transparent_100%)]`}
       />
     </div>
   );

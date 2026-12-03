@@ -109,12 +109,27 @@ export default function AmbientBackdrop({
       const endX = width * 1.06;
       const endY = height * 0.08 + sweep * 0.5;
 
-      // Soft indigo-violet volumetric corona
+      // Christmas edition: a pine-green ribbon trailing beneath the red one
+      const pineGrad = ctx.createLinearGradient(startX, startY, endX, endY);
+      pineGrad.addColorStop(0, "rgba(21, 128, 61, 0)");
+      pineGrad.addColorStop(0.4, "rgba(22, 163, 74, 0.28)");
+      pineGrad.addColorStop(0.7, "rgba(74, 222, 128, 0.18)");
+      pineGrad.addColorStop(1, "rgba(21, 128, 61, 0)");
+
+      ctx.beginPath();
+      ctx.moveTo(startX - 40, startY + 30);
+      ctx.quadraticCurveTo(cpX - 20, cpY + 70 + sweep * 0.6, endX, endY + 60);
+      ctx.strokeStyle = pineGrad;
+      ctx.lineWidth = 22;
+      ctx.filter = "blur(16px)";
+      ctx.stroke();
+
+      // Soft red-gold volumetric corona
       const glowGrad = ctx.createLinearGradient(startX, startY, endX, endY);
-      glowGrad.addColorStop(0, "rgba(99, 102, 241, 0)");
-      glowGrad.addColorStop(0.35, "rgba(124, 58, 237, 0.22)");
-      glowGrad.addColorStop(0.6, "rgba(165, 180, 252, 0.3)");
-      glowGrad.addColorStop(1, "rgba(124, 58, 237, 0)");
+      glowGrad.addColorStop(0, "rgba(22, 163, 74, 0)");
+      glowGrad.addColorStop(0.35, "rgba(220, 38, 38, 0.22)");
+      glowGrad.addColorStop(0.6, "rgba(252, 211, 77, 0.3)");
+      glowGrad.addColorStop(1, "rgba(220, 38, 38, 0)");
 
       ctx.beginPath();
       ctx.moveTo(startX, startY);
@@ -126,11 +141,11 @@ export default function AmbientBackdrop({
 
       // Razor-sharp core plasma filament matching the ORELIX logo slash
       const coreGrad = ctx.createLinearGradient(startX, startY, endX, endY);
-      coreGrad.addColorStop(0, "rgba(124, 58, 237, 0)");
-      coreGrad.addColorStop(0.45, "rgba(167, 139, 250, 0.55)");
+      coreGrad.addColorStop(0, "rgba(220, 38, 38, 0)");
+      coreGrad.addColorStop(0.45, "rgba(248, 113, 113, 0.55)");
       coreGrad.addColorStop(0.58, "rgba(255, 255, 255, 0.72)");
-      coreGrad.addColorStop(0.75, "rgba(124, 58, 237, 0.35)");
-      coreGrad.addColorStop(1, "rgba(124, 58, 237, 0)");
+      coreGrad.addColorStop(0.75, "rgba(220, 38, 38, 0.35)");
+      coreGrad.addColorStop(1, "rgba(220, 38, 38, 0)");
 
       ctx.filter = "blur(1px)";
       ctx.beginPath();
@@ -156,7 +171,7 @@ export default function AmbientBackdrop({
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.violet
-          ? `rgba(165, 180, 252, ${p.alpha})`
+          ? `rgba(252, 211, 77, ${p.alpha})`
           : `rgba(244, 244, 250, ${p.alpha * 0.75})`;
         ctx.fill();
       }
@@ -189,7 +204,7 @@ export default function AmbientBackdrop({
         src={resolvedPoster}
         alt=""
         aria-hidden="true"
-        className="h-full w-full object-cover object-center opacity-55 mix-blend-screen"
+        className="h-full w-full object-cover object-center opacity-55 mix-blend-screen hue-rotate-[100deg] saturate-[1.1]"
       />
 
       {/* Optional basePath-aware hero video layer when /hero-video.mp4 is present */}

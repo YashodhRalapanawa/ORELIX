@@ -7,8 +7,8 @@ import { PROCESS_STEPS } from "@/lib/company";
 
 /** Per-stage look, in step order. */
 const STAGE_STYLE: { icon: LucideIcon; accent: string }[] = [
-  { icon: Compass, accent: "#8b5cf6" },
-  { icon: PenTool, accent: "#6366f1" },
+  { icon: Compass, accent: "#b91c1c" },
+  { icon: PenTool, accent: "#16a34a" },
   { icon: Code2, accent: "#d946ef" },
   { icon: Rocket, accent: "#10b981" },
 ];
@@ -36,7 +36,7 @@ export default function ProcessTimeline() {
       <motion.div
         aria-hidden="true"
         style={{ scaleY: fill }}
-        className="absolute bottom-10 left-[15px] top-10 w-px origin-top bg-gradient-to-b from-violet-400 via-fuchsia-400 to-emerald-400 shadow-[0_0_14px_rgba(167,139,250,0.9)] sm:left-[23px]"
+        className="absolute bottom-10 left-[15px] top-10 w-px origin-top bg-gradient-to-b from-violet-400 via-fuchsia-400 to-emerald-400 shadow-[0_0_14px_rgba(248,113,113,0.9)] sm:left-[23px]"
       />
 
       {PROCESS_STEPS.map((step, i) => {

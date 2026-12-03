@@ -161,7 +161,7 @@ export default function ContactPage() {
                   <div aria-hidden="true" className="relative h-36 overflow-hidden border-b border-white/[0.06] bg-[#06060d]">
                     <div className="bg-obsidian-grid absolute inset-0 opacity-80 [background-size:28px_28px]" />
                     <svg viewBox="0 0 400 144" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-                      <path d="M-10 110 C 80 90, 120 120, 200 80 S 330 40, 410 60" fill="none" stroke="rgba(167,139,250,0.25)" strokeWidth="2" />
+                      <path d="M-10 110 C 80 90, 120 120, 200 80 S 330 40, 410 60" fill="none" stroke="rgba(248,113,113,0.25)" strokeWidth="2" />
                       <path d="M60 -10 C 90 50, 150 60, 170 160" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
                       <path d="M250 -10 C 240 50, 300 90, 280 160" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="4" />
                     </svg>
@@ -169,7 +169,7 @@ export default function ContactPage() {
                     <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
                       <span className="relative flex h-10 w-10 items-center justify-center">
                         <span className="animate-ping-soft absolute inset-0 rounded-full bg-violet-500/40" />
-                        <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-[0_0_30px_rgba(124,58,237,0.7)] transition-transform duration-300 group-hover:-translate-y-1">
+                        <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-[0_0_30px_rgba(220,38,38,0.7)] transition-transform duration-300 group-hover:-translate-y-1">
                           <MapPin className="h-5 w-5" />
                         </span>
                       </span>
@@ -191,13 +191,13 @@ export default function ContactPage() {
 
             {/* Right: quick message */}
             <Reveal delay={0.15} className="lg:col-span-7">
-              <div className="glow-border relative h-full rounded-[32px] bg-[#08080f]/95 shadow-[0_40px_100px_-40px_rgba(124,58,237,0.45)]">
+              <div className="glow-border relative h-full rounded-[32px] bg-[#08080f]/95 shadow-[0_40px_100px_-40px_rgba(220,38,38,0.45)]">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
                   <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-violet-600/20 blur-3xl" />
                 </div>
                 <div className="relative p-6 sm:p-9">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.9)]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-[0_8px_24px_-8px_rgba(220,38,38,0.9)]">
                       <Sparkles className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>

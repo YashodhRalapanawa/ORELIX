@@ -55,7 +55,7 @@ export default function FAQSection() {
                     aria-pressed={on}
                     className={`inline-flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3.5 text-xs font-medium transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 ${
                       on
-                        ? "border-violet-400/60 bg-violet-500/15 text-white shadow-[0_8px_24px_-12px_rgba(124,58,237,0.9)]"
+                        ? "border-violet-400/60 bg-violet-500/15 text-white shadow-[0_8px_24px_-12px_rgba(220,38,38,0.9)]"
                         : "border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-white"
                     }`}
                   >
@@ -97,7 +97,7 @@ export default function FAQSection() {
                 }}
                 className={`group relative overflow-hidden rounded-3xl border transition-[border-color,background-color,box-shadow] duration-500 ${
                   isOpen
-                    ? "border-violet-400/40 bg-gradient-to-br from-violet-600/[0.14] via-[#0a0a14] to-[#07070d] shadow-[0_24px_60px_-30px_rgba(124,58,237,0.75)]"
+                    ? "border-violet-400/40 bg-gradient-to-br from-violet-600/[0.14] via-[#0a0a14] to-[#07070d] shadow-[0_24px_60px_-30px_rgba(220,38,38,0.75)]"
                     : "border-white/[0.08] bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.035]"
                 }`}
               >
@@ -123,7 +123,7 @@ export default function FAQSection() {
                     <span
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-all duration-500 ${
                         isOpen
-                          ? "border-transparent bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-[0_10px_26px_-8px_rgba(124,58,237,0.9)]"
+                          ? "border-transparent bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-[0_10px_26px_-8px_rgba(220,38,38,0.9)]"
                           : "border-white/10 bg-white/[0.04] text-zinc-400 group-hover:text-white"
                       }`}
                     >

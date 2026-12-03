@@ -26,7 +26,7 @@ function DashboardMock() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#030307]/90 shadow-[0_30px_60px_-30px_rgba(124,58,237,0.6)]">
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#030307]/90 shadow-[0_30px_60px_-30px_rgba(220,38,38,0.6)]">
         {/* window chrome */}
         <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
           <div className="flex gap-1.5">
@@ -77,11 +77,11 @@ function DashboardMock() {
               <svg viewBox="0 0 300 90" preserveAspectRatio="none" className="relative h-full w-full overflow-visible">
                 <defs>
                   <linearGradient id="why-area" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.45" />
-                    <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#b91c1c" stopOpacity="0.45" />
+                    <stop offset="100%" stopColor="#b91c1c" stopOpacity="0" />
                   </linearGradient>
                   <linearGradient id="why-line" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#6366f1" />
+                    <stop offset="0%" stopColor="#16a34a" />
                     <stop offset="100%" stopColor="#e9d5ff" />
                   </linearGradient>
                 </defs>
@@ -90,7 +90,7 @@ function DashboardMock() {
               </svg>
               <span className="absolute right-3 top-3 flex h-2.5 w-2.5 -translate-y-[2px] translate-x-1/2">
                 <span className="animate-ping-soft absolute inline-flex h-full w-full rounded-full bg-violet-300" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_3px_rgba(167,139,250,0.9)]" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_3px_rgba(248,113,113,0.9)]" />
               </span>
             </div>
           </div>
@@ -109,7 +109,7 @@ function DemoTrack() {
       <div className="relative">
         <div className="absolute left-3 right-3 top-3 h-px bg-white/10" />
         <div
-          className="absolute left-3 top-3 h-px bg-gradient-to-r from-indigo-500 to-violet-300 shadow-[0_0_10px_rgba(167,139,250,0.9)]"
+          className="absolute left-3 top-3 h-px bg-gradient-to-r from-indigo-500 to-violet-300 shadow-[0_0_10px_rgba(248,113,113,0.9)]"
           style={{ width: `calc(${((done - 1) / (weeks.length - 1)) * 100}% - ${((done - 1) / (weeks.length - 1)) * 24}px)` }}
         />
         <div className="relative flex justify-between">
@@ -120,7 +120,7 @@ function DemoTrack() {
                   i < done - 1
                     ? "bg-gradient-to-br from-violet-600 to-indigo-500 text-white"
                     : i === done - 1
-                      ? "bg-white text-violet-700 shadow-[0_0_18px_4px_rgba(167,139,250,0.6)]"
+                      ? "bg-white text-violet-700 shadow-[0_0_18px_4px_rgba(248,113,113,0.6)]"
                       : "border border-dashed border-white/20 bg-[#07070d]"
                 }`}
               >
@@ -150,10 +150,10 @@ function ShieldVisual() {
       <span className="absolute h-52 w-52 rounded-full border border-white/[0.04]" />
       <span className="absolute h-36 w-36 rounded-full border border-dashed border-violet-400/20" />
       <span className="animate-orbit-fast absolute h-36 w-36 rounded-full">
-        <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-violet-300 shadow-[0_0_12px_3px_rgba(167,139,250,0.8)]" />
+        <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-violet-300 shadow-[0_0_12px_3px_rgba(248,113,113,0.8)]" />
       </span>
       <span className="animate-ping-soft absolute h-20 w-20 rounded-full border border-violet-400/40" />
-      <span className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-violet-600/40 to-indigo-700/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_0_40px_-6px_rgba(124,58,237,0.8)] transition-transform duration-500 group-hover:scale-110">
+      <span className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-violet-600/40 to-indigo-700/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_0_40px_-6px_rgba(220,38,38,0.8)] transition-transform duration-500 group-hover:scale-110">
         <ShieldCheck className="h-9 w-9 text-violet-100" strokeWidth={1.4} />
       </span>
     </div>
@@ -167,7 +167,7 @@ function ChatMock() {
       <div className="w-fit max-w-[85%] rounded-2xl rounded-bl-md border border-white/[0.06] bg-white/[0.05] px-3 py-2 text-[11px] text-zinc-300">
         Can you build us a booking system?
       </div>
-      <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-gradient-to-br from-violet-600 to-indigo-600 px-3 py-2 text-[11px] text-white shadow-[0_8px_20px_-8px_rgba(124,58,237,0.8)]">
+      <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-gradient-to-br from-violet-600 to-indigo-600 px-3 py-2 text-[11px] text-white shadow-[0_8px_20px_-8px_rgba(220,38,38,0.8)]">
         Absolutely. Let&apos;s plan it together.
       </div>
       <div className="flex w-fit items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.04] px-3 py-2">
@@ -192,7 +192,7 @@ function GrowthMock() {
         <div key={s.label} className="flex flex-1 flex-col items-center gap-2">
           <div
             className={`grid w-full place-content-center gap-1 rounded-xl border p-2.5 transition-colors duration-500 ${
-              si === 2 ? "border-indigo-400/30 bg-indigo-500/10 group-hover:border-indigo-300/50" : "border-white/[0.06] bg-white/[0.02]"
+              si === 2 ? "border-emerald-400/30 bg-emerald-500/10 group-hover:border-emerald-300/50" : "border-white/[0.06] bg-white/[0.02]"
             }`}
             style={{ gridTemplateColumns: `repeat(${Math.ceil(Math.sqrt(s.n))}, minmax(0, 1fr))`, height: `${46 + si * 18}px` }}
           >
@@ -218,7 +218,7 @@ function SupportMock() {
           <div key={s} className="flex flex-col items-center gap-2">
             <span
               className={`h-3.5 w-3.5 rounded-full border-2 ${
-                i === 0 ? "border-fuchsia-300 bg-fuchsia-500 shadow-[0_0_12px_rgba(217,70,239,0.9)]" : "border-violet-300/70 bg-[#07070d]"
+                i === 0 ? "border-fuchsia-300 bg-fuchsia-500 shadow-[0_0_12px_rgba(245,158,11,0.9)]" : "border-violet-300/70 bg-[#07070d]"
               }`}
             />
             <span className="font-mono text-[10px] text-zinc-400">{s}</span>
@@ -244,8 +244,8 @@ const SMALL_CARDS = [
     eyebrow: "SCALABLE",
     title: "Grows with you",
     text: "Architectures that handle one branch or one hundred.",
-    accent: "from-indigo-600/40 to-indigo-600/5 text-indigo-200",
-    glow: "bg-indigo-600/20",
+    accent: "from-emerald-600/40 to-emerald-600/5 text-emerald-200",
+    glow: "bg-emerald-600/20",
     visual: <GrowthMock />,
   },
   {
@@ -265,7 +265,7 @@ export default function WhyOrelixBento() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="bg-obsidian-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_5%,transparent_60%)]" />
         <div className="animate-aurora absolute -top-40 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-violet-700/20 blur-[140px]" />
-        <div className="animate-aurora-slow absolute -bottom-40 right-0 h-[360px] w-[520px] rounded-full bg-indigo-700/10 blur-[130px]" />
+        <div className="animate-aurora-slow absolute -bottom-40 right-0 h-[360px] w-[520px] rounded-full bg-emerald-700/10 blur-[130px]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-6">
@@ -307,13 +307,13 @@ export default function WhyOrelixBento() {
           {/* ── Weekly demos ── */}
           <StaggerItem className="md:col-span-3 lg:col-span-5">
             <SpotlightCard className="flex h-full flex-col overflow-hidden rounded-3xl p-8">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-indigo-600/20 blur-3xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-emerald-600/20 blur-3xl" />
               <div className="relative flex items-start justify-between">
                 <div>
                   <Eyebrow>TRANSPARENT</Eyebrow>
                   <h3 className="font-display mt-3 text-2xl font-bold text-white">Weekly live demos</h3>
                 </div>
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-indigo-600/40 to-indigo-600/5 text-indigo-200 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-emerald-600/40 to-emerald-600/5 text-emerald-200 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                   <Zap className="h-5 w-5" aria-hidden="true" />
                 </span>
               </div>

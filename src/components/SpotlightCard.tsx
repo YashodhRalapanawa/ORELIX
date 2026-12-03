@@ -33,7 +33,7 @@ export default function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`obsidian-glass group relative rounded-2xl border border-white/[0.09] transition-[border-color,box-shadow] duration-300 hover:border-violet-400/40 hover:shadow-[0_24px_70px_-24px_rgba(124,58,237,0.38)] ${className}`}
+      className={`obsidian-glass group relative rounded-2xl border border-white/[0.09] transition-[border-color,box-shadow] duration-300 hover:border-violet-400/40 hover:shadow-[0_24px_70px_-24px_rgba(220,38,38,0.38)] ${className}`}
     >
       {/* Interactive electric-violet spotlight layer */}
       <div
@@ -41,7 +41,7 @@ export default function SpotlightCard({
         className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
         style={{
           opacity: hovered ? 1 : 0,
-          background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, rgba(124, 58, 237, 0.16), rgba(99, 102, 241, 0.05) 40%, transparent 72%)`,
+          background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, rgba(220, 38, 38, 0.16), rgba(22, 163, 74, 0.05) 40%, transparent 72%)`,
         }}
       />
       {/* Top chrome reflection line */}

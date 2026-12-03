@@ -45,6 +45,7 @@ export default function IntroLoader() {
 
       <p className="intro-wordmark font-extended">ORELIX</p>
       <span className="intro-bar" />
+      <p className="intro-greeting">Season&apos;s Greetings</p>
     </div>
   );
 }

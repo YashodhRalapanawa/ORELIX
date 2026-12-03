@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUp, Mail, Phone } from "lucide-react";
+import { ArrowRight, ArrowUp, Mail, Phone, Snowflake } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { COMPANY, CORE_SERVICES, NAV_ITEMS } from "@/lib/company";
 
@@ -136,7 +136,11 @@ export default function Footer() {
       <div className="relative border-t border-white/[0.08]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-6 text-xs text-zinc-500 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} ORELIX. All rights reserved.</p>
-          <p className="font-extended text-[9px] tracking-[0.24em] text-zinc-400">INNOVATION &bull; PROGRESS &bull; YOUR SUCCESS</p>
+          <p className="inline-flex items-center gap-2 font-extended text-[9px] tracking-[0.24em] text-zinc-300">
+            <Snowflake className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
+            MERRY CHRISTMAS &amp; A HAPPY NEW YEAR
+            <Snowflake className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+          </p>
           <a
             href="#"
             className="group inline-flex items-center gap-2 rounded-full border border-white/10 px-3.5 py-1.5 text-zinc-400 transition-colors hover:border-violet-400/40 hover:text-white"

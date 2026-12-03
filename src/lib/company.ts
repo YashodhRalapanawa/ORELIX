@@ -69,7 +69,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     title: "Custom Software Development",
     highlight: "Custom Software",
     tag: "BESPOKE ENGINEERING",
-    accent: "#7c3aed",
+    accent: "#dc2626",
     summary:
       "Tailor-made software engineered around your exact business logic, eliminating manual bottlenecks and scaling seamlessly as your company grows.",
     deliverables: [
@@ -86,7 +86,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     title: "Web & Mobile Applications",
     highlight: "Web & Mobile",
     tag: "DIGITAL PRODUCTS",
-    accent: "#6366f1",
+    accent: "#16a34a",
     summary:
       "Fast, luxury-grade web platforms and intuitive iOS & Android applications designed to captivate customers and convert on every screen.",
     deliverables: [
@@ -103,7 +103,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     title: "CRM & ERP Systems",
     highlight: "CRM & ERP",
     tag: "ENTERPRISE CORE",
-    accent: "#c026d3",
+    accent: "#d97706",
     summary:
       "Unified customer relationship and enterprise resource platforms connecting your sales pipeline, inventory, finance, and teams in real time.",
     deliverables: [
@@ -120,7 +120,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     title: "Business Management Systems",
     highlight: "Business",
     tag: "OPERATIONS",
-    accent: "#0ea5e9",
+    accent: "#059669",
     summary:
       "Smart operational software that streamlines daily business management—from POS and billing to HR, scheduling, and multi-branch oversight.",
     deliverables: [
@@ -137,7 +137,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     title: "AI & Digital Solutions",
     highlight: "AI & Digital",
     tag: "INTELLIGENCE",
-    accent: "#8b5cf6",
+    accent: "#b91c1c",
     summary:
       "Practical AI automation, intelligent assistants, and digital transformation tools that help your business work smarter and respond faster.",
     deliverables: [
@@ -169,7 +169,7 @@ export const INDUSTRIES: Industry[] = [
     title: "Retail & E-commerce",
     highlight: "Retail",
     tag: "SELL MORE, EVERYWHERE",
-    accent: "#7c3aed",
+    accent: "#dc2626",
     summary:
       "Connect your shop floor and online store so stock, sales and customers stay in sync, in one place.",
     builds: [
@@ -185,7 +185,7 @@ export const INDUSTRIES: Industry[] = [
     title: "Restaurants & Hospitality",
     highlight: "Restaurants",
     tag: "SERVE FASTER",
-    accent: "#c026d3",
+    accent: "#d97706",
     summary:
       "From the first order to the final bill: smoother service, happier guests and less admin for your team.",
     builds: [
@@ -201,7 +201,7 @@ export const INDUSTRIES: Industry[] = [
     title: "Healthcare & Clinics",
     highlight: "Healthcare",
     tag: "CARE, SIMPLIFIED",
-    accent: "#0ea5e9",
+    accent: "#059669",
     summary:
       "Spend less time on paperwork and more on patients, with secure digital records and automated scheduling.",
     builds: [
@@ -217,7 +217,7 @@ export const INDUSTRIES: Industry[] = [
     title: "Education & Training",
     highlight: "Education",
     tag: "LEARN SMARTER",
-    accent: "#6366f1",
+    accent: "#16a34a",
     summary:
       "Run your school, institute or academy from one portal, and keep students and parents in the loop.",
     builds: [
@@ -233,7 +233,7 @@ export const INDUSTRIES: Industry[] = [
     title: "Logistics & Distribution",
     highlight: "Logistics",
     tag: "MOVE WITH CONTROL",
-    accent: "#8b5cf6",
+    accent: "#b91c1c",
     summary:
       "See every order, vehicle and warehouse in real time, and cut the phone calls and spreadsheets.",
     builds: [
@@ -249,7 +249,7 @@ export const INDUSTRIES: Industry[] = [
     title: "Real Estate & Services",
     highlight: "Real Estate",
     tag: "CLOSE MORE DEALS",
-    accent: "#14b8a6",
+    accent: "#15803d",
     summary:
       "Capture every lead, follow up automatically and give clients a polished digital experience.",
     builds: [

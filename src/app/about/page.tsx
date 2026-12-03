@@ -16,9 +16,9 @@ export const metadata: Metadata = {
 };
 
 const PILLAR_META = [
-  { id: "innovation", accent: "#7c3aed" },
-  { id: "progress", accent: "#6366f1" },
-  { id: "success", accent: "#c026d3" },
+  { id: "innovation", accent: "#dc2626" },
+  { id: "progress", accent: "#16a34a" },
+  { id: "success", accent: "#d97706" },
 ];
 
 const PILLAR_PANELS: PanelItem[] = COMPANY.pillars.map((p, i) => ({

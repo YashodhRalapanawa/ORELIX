@@ -10,12 +10,43 @@
   --color-elevated: #0c0c15;
   --color-chrome: #f4f4fa;
   --color-silver: #a8a8bd;
+
+  /* ── Christmas edition ──
+     The site was built on violet / indigo / fuchsia utilities. Remapping the
+     scales here re-themes every component at once:
+       violet  → festive red      indigo → crimson / berry      fuchsia → gold */
+  --color-violet-50: #fef2f2;
+  --color-violet-100: #fee2e2;
+  --color-violet-200: #fecaca;
+  --color-violet-300: #fca5a5;
+  --color-violet-400: #f87171;
+  --color-violet-500: #ef4444;
+  --color-violet-600: #dc2626;
+  --color-violet-700: #b91c1c;
+  --color-violet-800: #991b1b;
+  --color-violet-900: #7f1d1d;
+  --color-violet-950: #450a0a;
+
+  --color-indigo-200: #fecdd3;
+  --color-indigo-300: #fda4af;
+  --color-indigo-400: #fb7185;
+  --color-indigo-500: #e11d48;
+  --color-indigo-600: #be123c;
+  --color-indigo-700: #9f1239;
+
+  --color-fuchsia-200: #fde68a;
+  --color-fuchsia-300: #fcd34d;
+  --color-fuchsia-400: #fbbf24;
+  --color-fuchsia-500: #f59e0b;
+  --color-fuchsia-600: #d97706;
 }
 
 :root {
-  --violet-core: #7c3aed;
-  --violet-plasma: #6366f1;
-  --violet-glow: #a78bfa;
+  --violet-core: #dc2626;
+  --violet-plasma: #16a34a;
+  --violet-glow: #f87171;
+  --gold: #fbbf24;
+  --pine: #15803d;
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -43,14 +74,14 @@ body {
 }
 
 ::selection {
-  background-color: rgba(124, 58, 237, 0.45);
+  background-color: rgba(220, 38, 38, 0.45);
   color: #ffffff;
 }
 
 /* Slim branded scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(124, 58, 237, 0.55) transparent;
+  scrollbar-color: rgba(220, 38, 38, 0.55) transparent;
 }
 
 @property --border-angle {
@@ -70,14 +101,14 @@ body {
 }
 
 .text-plasma-gradient {
-  background: linear-gradient(105deg, #ffffff 0%, #d4d4e8 22%, #a5b4fc 55%, #8b5cf6 80%, #7c3aed 100%);
+  background: linear-gradient(105deg, #ffffff 0%, #fef3c7 20%, #fcd34d 42%, #f87171 68%, #dc2626 88%, #b91c1c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-violet-gradient {
-  background: linear-gradient(100deg, #c4b5fd 0%, #a78bfa 40%, #818cf8 100%);
+  background: linear-gradient(100deg, #fecaca 0%, #f87171 40%, #fbbf24 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -122,7 +153,7 @@ body {
 
 .plasma-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 22%, rgba(124, 58, 237, 0.8) 50%, rgba(165, 180, 252, 0.55) 62%, rgba(255, 255, 255, 0.1) 80%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 22%, rgba(220, 38, 38, 0.8) 50%, rgba(252, 211, 77, 0.55) 62%, rgba(255, 255, 255, 0.1) 80%, transparent 100%);
 }
 
 .bg-obsidian-grid {
@@ -161,7 +192,7 @@ body {
   z-index: -1;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from var(--border-angle), rgba(124, 58, 237, 0.15) 0%, rgba(124, 58, 237, 0.15) 55%, #a78bfa 72%, #ffffff 78%, #6366f1 86%, rgba(124, 58, 237, 0.15) 100%);
+  background: conic-gradient(from var(--border-angle), rgba(220, 38, 38, 0.15) 0%, rgba(220, 38, 38, 0.15) 55%, #f87171 72%, #ffffff 78%, #16a34a 86%, rgba(220, 38, 38, 0.15) 100%);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -274,7 +305,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse at center, #120a22 0%, #07060d 42%, #020205 100%);
+  background: radial-gradient(ellipse at center, #1a0808 0%, #07060d 42%, #020205 100%);
   animation: intro-exit 0.7s var(--ease-lux) 2.1s forwards;
 }
 html.intro-seen .intro-loader { display: none; }
@@ -286,7 +317,7 @@ html.intro-seen .intro-loader { display: none; }
   width: min(70vw, 620px);
   aspect-ratio: 1;
   border-radius: 9999px;
-  background: radial-gradient(closest-side, rgba(124, 58, 237, 0.32), rgba(99, 102, 241, 0.12) 55%, transparent 75%);
+  background: radial-gradient(closest-side, rgba(220, 38, 38, 0.32), rgba(22, 163, 74, 0.12) 55%, transparent 75%);
   transform: translate(-50%, -55%) scale(0.6);
   opacity: 0;
   animation:
@@ -307,7 +338,7 @@ html.intro-seen .intro-loader { display: none; }
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 0 28px rgba(124, 58, 237, 0.55));
+  filter: hue-rotate(100deg) saturate(1.15) drop-shadow(0 0 28px rgba(220, 38, 38, 0.55));
   user-select: none;
 }
 .intro-shine {
@@ -342,9 +373,29 @@ html.intro-seen .intro-loader { display: none; }
   margin-top: 1.4rem;
   height: 1px;
   width: 0;
-  background: linear-gradient(90deg, transparent, #a78bfa, #ffffff, #6366f1, transparent);
-  box-shadow: 0 0 12px rgba(167, 139, 250, 0.8);
+  background: linear-gradient(90deg, transparent, #f87171, #ffffff, #16a34a, transparent);
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.8);
   animation: intro-bar 1.6s var(--ease-lux) 0.4s forwards;
+}
+
+/* Christmas edition greeting under the light bar */
+.intro-greeting {
+  position: relative;
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #f87171, #fcd34d, #4ade80);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  animation: intro-greeting 0.8s var(--ease-lux) 1.1s forwards;
+}
+@keyframes intro-greeting {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes intro-exit {
@@ -381,7 +432,8 @@ html.intro-seen .intro-loader { display: none; }
   .intro-loader { animation: intro-exit 0.4s ease 0.6s forwards; }
   .intro-glow,
   .intro-emblem-wrap,
-  .intro-wordmark {
+  .intro-wordmark,
+  .intro-greeting {
     animation: none;
     opacity: 1;
   }
@@ -389,4 +441,100 @@ html.intro-seen .intro-loader { display: none; }
   .intro-wordmark { letter-spacing: 0.45em; text-indent: 0.45em; }
   .intro-shine,
   .intro-bar { display: none; }
+}
+
+/* ───────────────────────── Christmas edition ───────────────────────── */
+
+/* Twinkling string of lights hung under the navbar */
+.string-lights {
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.string-lights::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.string-lights .bulb {
+  position: relative;
+  width: 6px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--bulb) 70%, transparent);
+}
+.string-lights .bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 1px;
+  width: 4px;
+  height: 3px;
+  border-radius: 1px;
+  background: #3f3f46;
+}
+.string-lights .bulb:nth-child(4n + 1) { --bulb: #ef4444; }
+.string-lights .bulb:nth-child(4n + 2) { --bulb: #22c55e; }
+.string-lights .bulb:nth-child(4n + 3) { --bulb: #fbbf24; }
+.string-lights .bulb:nth-child(4n + 4) { --bulb: #f4f4fa; }
+.string-lights .bulb:nth-child(odd) { margin-top: 9px; }
+
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; box-shadow: none; }
+}
+
+/* Gently swaying ornament */
+@keyframes ornament-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .string-lights .bulb { animation: bulb-twinkle 2.4s ease-in-out infinite; }
+  .string-lights .bulb:nth-child(3n) { animation-delay: 0.8s; }
+  .string-lights .bulb:nth-child(3n + 1) { animation-delay: 1.6s; }
+  .animate-sway { animation: ornament-sway 4s ease-in-out infinite; transform-origin: top center; }
+}
+
+/* Santa's sleigh (SantaSleigh.tsx): galloping legs, bobbing reindeer,
+   glowing lead nose, and the sound button's bell swinging during a pass */
+.xmas-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+@keyframes xmas-gallop {
+  from { transform: rotate(26deg); }
+  to { transform: rotate(-26deg); }
+}
+@keyframes xmas-bob {
+  from { transform: translateY(1.5px); }
+  to { transform: translateY(-2.5px); }
+}
+@keyframes xmas-nose {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 0.6; transform: scale(1.25); }
+}
+@keyframes xmas-bell {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(18deg); }
+  40% { transform: rotate(-14deg); }
+  60% { transform: rotate(10deg); }
+  80% { transform: rotate(-6deg); }
+}
+.xmas-nose-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-leg-a { animation: xmas-gallop 0.34s ease-in-out infinite alternate; }
+  .xmas-leg-b { animation: xmas-gallop 0.34s ease-in-out infinite alternate-reverse; }
+  .xmas-bob { animation: xmas-bob 0.34s ease-in-out infinite alternate; }
+  .xmas-nose-glow { animation: xmas-nose 1.1s ease-in-out infinite; }
+  .xmas-bell-ring { animation: xmas-bell 1s ease-in-out infinite; transform-origin: 50% 10%; }
 }
