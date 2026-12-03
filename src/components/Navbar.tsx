@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import ServicesMegaMenu from "@/components/ServicesMegaMenu";
-import { COMPANY, NAV_ITEMS } from "@/lib/company";
+import { NAV_ITEMS } from "@/lib/company";
 
 function isRouteActive(pathname: string, href: string): boolean {
   const clean = (p: string) => (p !== "/" ? p.replace(/\/+$/, "") : "/");
@@ -222,14 +222,6 @@ export default function Navbar() {
               >
                 Start a Project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <a
-                href={COMPANY.contact.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-6 py-4 text-sm font-semibold text-emerald-200"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp {COMPANY.contact.phoneDisplay}
-              </a>
             </div>
           </motion.div>
         )}

@@ -32,6 +32,9 @@ export const COMPANY = {
       "https://wa.me/94785637459?text=Hello%20ORELIX%2C%20I%27d%20like%20to%20discuss%20a%20digital%20solution%20for%20my%20business.",
     facebookName: "ORELIX",
     facebookHref: "https://www.facebook.com/people/Orelix/61596718003671/",
+    location: "Colombo, Sri Lanka",
+    timezone: "GMT+5:30",
+    mapsHref: "https://www.google.com/maps/search/?api=1&query=Colombo%2C%20Sri%20Lanka",
   },
 } as const;
 
@@ -266,6 +269,7 @@ export const PROCESS_STEPS = [
     description:
       "We map your business idea, operational bottlenecks, and growth roadmap into a crisp, risk-free technical blueprint.",
     points: ["Goals & user mapping", "Feature scope", "Timeline & budget"],
+    deliverable: "Project blueprint & fixed-scope proposal",
   },
   {
     step: "02",
@@ -274,6 +278,7 @@ export const PROCESS_STEPS = [
     description:
       "Clickable prototypes and a visual direction you can feel before a single line of production code is written.",
     points: ["UX flows", "UI design system", "Interactive prototype"],
+    deliverable: "A clickable prototype you can try",
   },
   {
     step: "03",
@@ -282,6 +287,7 @@ export const PROCESS_STEPS = [
     description:
       "Tailored software, web & mobile apps, CRM/ERP modules, and AI automation built in transparent weekly milestones.",
     points: ["Weekly live demos", "Clean, tested code", "Secure by design"],
+    deliverable: "Working software, demoed every week",
   },
   {
     step: "04",
@@ -290,6 +296,7 @@ export const PROCESS_STEPS = [
     description:
       "Smooth rollout, team onboarding, and long-term technical stewardship built around your ongoing success.",
     points: ["Deployment & training", "Monitoring", "Continuous upgrades"],
+    deliverable: "A live product, a trained team & ongoing care",
   },
 ];
 

@@ -1,13 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowUpRight, Mail, MessageCircle, Plus } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { Reveal } from "@/components/MotionPrimitives";
-import { COMPANY, FAQS } from "@/lib/company";
+import { FAQS } from "@/lib/company";
 import { getIcon } from "@/lib/icons";
 
 /**
- * FAQ section: topic chips + "talk to a human" card on the left,
+ * FAQ section: topic chips + a "get in touch" link on the left,
  * glowing accordion cards on the right. Chips open & scroll to their question.
  */
 export default function FAQSection() {
@@ -70,39 +71,13 @@ export default function FAQSection() {
 
           {/* Talk to a human */}
           <Reveal delay={0.2}>
-            <div className="relative mt-10 overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-violet-900/40 via-[#0b0b15] to-[#07070d] p-7">
-              <div aria-hidden="true" className="animate-slow-glow absolute -right-16 -top-16 h-48 w-48 rounded-full bg-violet-600/35 blur-3xl" />
-              <div aria-hidden="true" className="bg-dot-grid absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom_left,black,transparent_60%)]" />
-              <div className="relative flex items-center gap-3">
-                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-[0_10px_28px_-8px_rgba(124,58,237,0.9)]">
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                  <span className="absolute -right-0.5 -top-0.5 flex h-3 w-3">
-                    <span className="animate-ping-soft absolute inline-flex h-full w-full rounded-full bg-emerald-300" />
-                    <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-[#0b0b15] bg-emerald-400" />
-                  </span>
-                </span>
-                <div>
-                  <p className="font-display text-lg font-bold text-white">Still have a question?</p>
-                  <p className="text-xs text-zinc-400">Talk to a real person, usually within 24 hours.</p>
-                </div>
-              </div>
-              <div className="relative mt-6 grid gap-2.5 sm:grid-cols-2">
-                <a
-                  href={COMPANY.contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(16,185,129,0.8)] transition-transform hover:scale-[1.03]"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
-                </a>
-                <a
-                  href={COMPANY.contact.emailHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.1]"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" /> Email us
-                </a>
-              </div>
-            </div>
+            <p className="mt-10 text-sm text-zinc-400">
+              Still have a question?{" "}
+              <Link href="/contact" className="group inline-flex items-center gap-1 font-semibold text-violet-300 transition-colors hover:text-white">
+                Get in touch
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:rotate-45" aria-hidden="true" />
+              </Link>
+            </p>
           </Reveal>
         </div>
       </div>
@@ -185,16 +160,6 @@ export default function FAQSection() {
                       }`}
                     >
                       <p className="text-sm leading-relaxed text-zinc-300 sm:text-[15px]">{item.a}</p>
-                      <a
-                        href={COMPANY.contact.whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabIndex={isOpen ? 0 : -1}
-                        className="group/link mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-300 transition-colors hover:text-white"
-                      >
-                        Still unsure? Ask us on WhatsApp
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/link:rotate-45" aria-hidden="true" />
-                      </a>
                     </div>
                   </div>
                 </div>

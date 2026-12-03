@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check, MessageCircle } from "lucide-react";
-import { COMPANY, CORE_SERVICES, INDUSTRIES } from "@/lib/company";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { CORE_SERVICES, INDUSTRIES } from "@/lib/company";
 import { getIcon } from "@/lib/icons";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -233,15 +233,6 @@ export default function ServicesMegaMenu({ onNavigate }: { onNavigate: () => voi
             </span>
             Accepting new projects
           </span>
-          <a
-            href={COMPANY.contact.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(16,185,129,0.7)] transition-transform hover:scale-105"
-          >
-            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            WhatsApp
-          </a>
         </div>
       </div>
     </div>

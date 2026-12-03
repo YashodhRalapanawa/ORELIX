@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { getIcon } from "@/lib/icons";
@@ -33,6 +33,11 @@ interface ExpandingPanelsProps {
   /** Height of the horizontal (desktop) layout */
   size?: "md" | "lg";
   className?: string;
+  /**
+   * Give each panel `id={item.id}` and open the panel named in the URL hash
+   * (e.g. /industries#retail), so in-page and cross-page links land on it.
+   */
+  deepLink?: boolean;
 }
 
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
@@ -57,9 +62,22 @@ export default function ExpandingPanels({
   ariaLabel,
   size = "md",
   className = "",
+  deepLink = false,
 }: ExpandingPanelsProps) {
   const [active, setActive] = useState(defaultIndex);
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    if (!deepLink) return;
+    const openFromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const index = items.findIndex((item) => item.id === id);
+      if (index >= 0) setActive(index);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [deepLink, items]);
 
   const grow = items.length >= 6 ? 5.4 : items.length === 5 ? 4.6 : items.length === 3 ? 2.6 : 3.4;
   const heightClass = size === "lg" ? "lg:h-[620px]" : "lg:h-[560px]";
@@ -93,13 +111,14 @@ export default function ExpandingPanels({
           <div
             role="listitem"
             key={item.id}
+            id={deepLink ? item.id : undefined}
             data-state={open ? "open" : "closed"}
             onMouseEnter={() => setActive(index)}
             style={{
               flexGrow: open ? grow : 1,
               ["--accent" as string]: item.accent,
             }}
-            className={`group/panel relative isolate min-h-[84px] overflow-hidden rounded-[26px] border bg-[#05050a] transition-[flex-grow,border-color,box-shadow] duration-700 ${EASE} lg:min-h-0 lg:min-w-0 lg:basis-0 ${
+            className={`group/panel relative isolate min-h-[84px] scroll-mt-32 overflow-hidden rounded-[26px] border bg-[#05050a] transition-[flex-grow,border-color,box-shadow] duration-700 ${EASE} lg:min-h-0 lg:min-w-0 lg:basis-0 ${
               open
                 ? "border-white/15 shadow-[0_30px_80px_-30px_var(--accent)]"
                 : "border-white/[0.07] hover:border-white/15"

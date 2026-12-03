@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Compass, Eye, HeartHandshake } from "lucide-react";
 import ExpandingPanels, { type PanelItem } from "@/components/ExpandingPanels";
 import SectionHeading from "@/components/SectionHeading";
-import EmblemCore from "@/components/EmblemCore";
+import HeroWatermark from "@/components/HeroWatermark";
 import SpotlightCard from "@/components/SpotlightCard";
 import { KineticHeadline, Magnetic } from "@/components/Kinetic";
 import { AnimatedMetric, Reveal, StaggerGroup, StaggerItem } from "@/components/MotionPrimitives";
@@ -50,6 +50,7 @@ export default function AboutPage() {
           <div className="animate-aurora absolute -top-24 left-1/2 h-[440px] w-[720px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-[140px]" />
           <div className="bg-obsidian-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_10%,transparent_65%)]" />
         </div>
+        <HeroWatermark size="compact" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <Reveal y={12}>
@@ -74,15 +75,6 @@ export default function AboutPage() {
               </p>
             </Reveal>
           </div>
-
-          <Reveal delay={0.2} className="lg:col-span-4">
-            <div className="relative mx-auto flex aspect-square max-w-[340px] items-center justify-center">
-              <div aria-hidden="true" className="animate-slow-glow absolute inset-[18%] rounded-full bg-violet-600/20 blur-[70px]" />
-              <div aria-hidden="true" className="animate-orbit absolute inset-0 rounded-full border border-dashed border-white/10" />
-              <div aria-hidden="true" className="animate-orbit-fast-reverse absolute inset-[12%] rounded-full border border-violet-400/20" />
-              <EmblemCore className="relative w-[58%]" />
-            </div>
-          </Reveal>
         </div>
       </section>
 

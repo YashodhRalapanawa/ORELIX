@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Check, MessageCircle, MousePointerClick } from "lucide-react";
+import { ArrowUpRight, Check, MousePointerClick } from "lucide-react";
 import ExpandingPanels, { type PanelItem } from "@/components/ExpandingPanels";
 import SectionHeading from "@/components/SectionHeading";
 import SpotlightCard from "@/components/SpotlightCard";
@@ -260,14 +260,6 @@ export default function ServicesPage() {
                     Request a proposal <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Magnetic>
-                <a
-                  href={COMPANY.contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-5 py-3.5 text-sm font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/20"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
-                </a>
               </div>
             </div>
           </Reveal>
