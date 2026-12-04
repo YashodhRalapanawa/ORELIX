@@ -229,7 +229,7 @@ export default function AmbientBackdrop({
           aria-label={
             isPaused ? "Play ambient hero motion" : "Pause ambient hero motion"
           }
-          className="pointer-events-auto absolute bottom-6 right-6 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#05050a]/80 px-3 py-1.5 text-[11px] font-medium text-zinc-300 backdrop-blur-md transition-colors hover:border-violet-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+          className="pointer-events-auto absolute bottom-6 left-6 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#05050a]/80 px-3 py-1.5 text-[11px] font-medium text-zinc-300 backdrop-blur-md transition-colors hover:border-violet-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
         >
           {isPaused ? (
             <>
