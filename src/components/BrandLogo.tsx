@@ -7,40 +7,40 @@ interface BrandLogoProps {
   emblemOnly?: boolean;
 }
 
-const SIZE_CLASSES = {
-  sm: "h-7",
-  md: "h-8 sm:h-9",
-  lg: "h-11 sm:h-12",
+const SIZE = {
+  sm: { emblem: "h-8 w-8", text: "text-lg" },
+  md: { emblem: "h-9 w-9", text: "text-xl" },
+  lg: { emblem: "h-11 w-11", text: "text-2xl" },
 };
 
 /**
- * Official ORELIX silver-chrome & electric-violet logo asset.
- * Uses `withBasePath` so the image resolves both locally at "/" and under
- * a GitHub Pages repository subpath.
+ * ORELIX logo for light backgrounds: the emblem image plus the wordmark set
+ * in dark text (the full chrome logo PNG is too faint on white).
+ * Uses `withBasePath` so the image resolves under a GitHub Pages subpath too.
  */
 export default function BrandLogo({
   className = "",
   size = "md",
   emblemOnly = false,
 }: BrandLogoProps) {
-  const src = withBasePath(
-    emblemOnly ? "/orelix-emblem.png" : "/orelix-logo.png"
-  );
-
+  const s = SIZE[size];
   return (
     <Link
       href="/"
-      aria-label="ORELIX Home"
-      className={`group relative inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400 ${className}`}
+      aria-label="ORELIX home"
+      className={`inline-flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600 ${className}`}
     >
       <img
-        src={src}
-        alt="ORELIX"
-        width={emblemOnly ? 204 : 730}
-        height={emblemOnly ? 204 : 191}
+        src={withBasePath("/orelix-emblem.png")}
+        alt=""
+        width={204}
+        height={204}
         decoding="async"
-        className={`${SIZE_CLASSES[size]} w-auto select-none object-contain drop-shadow-[0_0_18px_rgba(124,58,237,0.32)] transition-transform duration-300 group-hover:scale-[1.03] group-hover:drop-shadow-[0_0_26px_rgba(129,140,248,0.55)]`}
+        className={`${s.emblem} select-none object-contain`}
       />
+      {!emblemOnly && (
+        <span className={`${s.text} font-bold tracking-[0.14em] text-ink`}>ORELIX</span>
+      )}
     </Link>
   );
 }

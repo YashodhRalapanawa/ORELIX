@@ -33,7 +33,7 @@ const PANELS: PanelItem[] = INDUSTRIES.map((ind) => ({
 
 export default function IndustriesPage() {
   return (
-    <div className="relative overflow-hidden">
+    <div className="legacy-dark relative overflow-hidden">
       {/* ═══════════ HEADER ═══════════ */}
       <section className="relative pb-16 pt-36 md:pt-44">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">

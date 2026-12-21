@@ -41,7 +41,7 @@ export default function ContactPage() {
   const c = COMPANY.contact;
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="legacy-dark relative overflow-hidden">
       <section className="relative pb-24 pt-36 md:pb-32 md:pt-44">
         {/* same backdrop as the About page header */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
