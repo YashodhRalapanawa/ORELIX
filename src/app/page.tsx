@@ -3,7 +3,7 @@ import { Clock, Handshake, LayoutTemplate, MonitorPlay, ShieldCheck, TrendingUp 
 import ButtonLink from "@/components/ui/ButtonLink";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FaqAccordion from "@/components/home/FaqAccordion";
-import OrbitMark from "@/components/OrbitMark";
+import LogoMark from "@/components/LogoMark";
 import ClosingCta from "@/components/ui/ClosingCta";
 import { CORE_SERVICES, INDUSTRIES, PROCESS_STEPS } from "@/lib/company";
 
@@ -53,11 +53,14 @@ const textLink =
 export default function HomePage() {
   return (
     <>
-      {/* ═══════════ HERO: the logo's orbit, drawn large ═══════════ */}
-      <section className="relative overflow-hidden pt-32 md:pt-40">
-        <OrbitMark className="pointer-events-none absolute -right-44 top-16 w-[540px] opacity-35 sm:opacity-50 md:-right-36 md:top-8 md:w-[680px] lg:top-40 lg:-right-40 lg:opacity-100 xl:-right-16 2xl:right-[2%]" />
-
+      {/* ═══════════ HERO: the ORELIX emblem, animated ═══════════ */}
+      <section className="relative overflow-hidden pt-28 md:pt-40">
         <div className={`${container} relative`}>
+          {/* Above the headline on phones; to the right of the text from lg up */}
+          <LogoMark
+            animated
+            className="pointer-events-none mb-8 w-44 sm:w-56 lg:absolute lg:right-6 lg:top-44 lg:mb-0 lg:w-[400px] xl:top-36 xl:w-[460px]"
+          />
           <h1 className="font-wide max-w-5xl text-[clamp(2.25rem,5.6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-chrome">
             Smart solutions.
             <br />

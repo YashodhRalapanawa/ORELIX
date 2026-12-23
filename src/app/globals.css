@@ -47,24 +47,96 @@ body {
   color: #ffffff;
 }
 
-/* ───────────────────────── Orbit comet ─────────────────────────
-   Dash and gap add up to the path's length (1), so the comet repeats once
-   per lap. On the home page it sweeps exactly one lap on load, then rests
-   across the front of the ring, like the logo. Elsewhere it stays still. */
+/* ───────────────────────── Logo mark ─────────────────────────
+   The real ORELIX emblem. On the home hero it comes into focus once on load,
+   then a light runs along the comet every 7s while it floats over a slowly
+   pulsing glow. Everything here is still for visitors who ask for less motion. */
 
-.orbit-comet {
-  stroke-dasharray: 0.3 0.7;
-  stroke-dashoffset: -0.14;
+/* In the components layer so layout utilities (lg:absolute, w-*) on the element win */
+@layer components {
+.logo-mark {
+  position: relative;
+  aspect-ratio: 436 / 349;
 }
 
-@keyframes comet-sweep {
-  from { stroke-dashoffset: 0.86; opacity: 0; }
-  15% { opacity: 1; }
-  to { stroke-dashoffset: -0.14; opacity: 1; }
+.logo-mark-glow {
+  position: absolute;
+  inset: -18%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(109, 91, 255, 0.32), rgba(109, 91, 255, 0.1) 55%, transparent 75%);
+}
+
+.logo-mark-float,
+.logo-mark-enter {
+  position: relative;
+  height: 100%;
+}
+
+.logo-mark-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 0 28px rgba(109, 91, 255, 0.35));
+}
+
+.logo-mark-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* A tilted band of comet-coloured light, parked off the left edge until it
+   sweeps across: a lavender glint on the chrome, a bright core on the comet */
+.logo-mark-shine-band {
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 22%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 106, 255, 0.75) 36%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(124, 106, 255, 0.75) 64%,
+    transparent
+  );
+  transform: translateX(-160%) rotate(28deg);
+  opacity: 0;
+}
+}
+
+@keyframes logo-enter {
+  from { opacity: 0; transform: scale(0.9); filter: blur(14px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes logo-shine {
+  0% { transform: translateX(-160%) rotate(28deg); opacity: 1; }
+  20% { transform: translateX(460%) rotate(28deg); opacity: 1; }
+  20.1%, 100% { transform: translateX(460%) rotate(28deg); opacity: 0; }
+}
+
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes logo-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .orbit-comet:not(.orbit-comet-still) {
-    animation: comet-sweep 2.4s var(--ease-lux) 0.3s both;
-  }
+  .logo-mark-animated .logo-mark-enter { animation: logo-enter 1.2s var(--ease-lux) 0.15s both; }
+  .logo-mark-animated .logo-mark-shine-band { animation: logo-shine 7s ease-in-out 1.3s infinite; }
+  .logo-mark-animated .logo-mark-float { animation: logo-float 8s ease-in-out 1.4s infinite; }
+  .logo-mark-animated .logo-mark-glow { animation: logo-glow 8s ease-in-out infinite; }
 }
