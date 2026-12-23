@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import OrbitMark from "@/components/OrbitMark";
+import LogoMark from "@/components/LogoMark";
 
 interface PageHeroProps {
   /** Each entry is set on its own line. */
@@ -8,17 +8,13 @@ interface PageHeroProps {
 }
 
 /**
- * Opening of every inner page: a wide display headline with a still echo of
- * the home page's orbit cropped at the right edge.
+ * Opening of every inner page: a wide display headline with a faint, still ORELIX
+ * emblem cropped at the right edge.
  */
 export default function PageHero({ lines, children }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-44">
-      <OrbitMark
-        id="orbit-page"
-        sweep={false}
-        className="pointer-events-none absolute -right-56 -top-24 w-[520px] opacity-25 md:-right-44 md:w-[600px] md:opacity-35"
-      />
+      <LogoMark className="pointer-events-none absolute -right-28 top-16 w-[300px] opacity-25 md:-right-20 md:top-24 md:w-[460px] md:opacity-30" />
       <div className="relative mx-auto max-w-7xl px-6">
         <h1 className="font-wide max-w-5xl text-[clamp(2.1rem,4.4vw,4rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-chrome">
           {lines.map((line, i) => (
