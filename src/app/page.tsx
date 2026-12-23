@@ -1,33 +1,16 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Check,
-  Clock,
-  Handshake,
-  LayoutTemplate,
-  Mail,
-  MessageCircle,
-  MonitorPlay,
-  ShieldCheck,
-  TrendingUp,
-} from "lucide-react";
+import { Clock, Handshake, LayoutTemplate, MonitorPlay, ShieldCheck, TrendingUp } from "lucide-react";
 import ButtonLink from "@/components/ui/ButtonLink";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FaqAccordion from "@/components/home/FaqAccordion";
-import { Reveal } from "@/components/MotionPrimitives";
-import { COMPANY, CORE_SERVICES, INDUSTRIES, PROCESS_STEPS } from "@/lib/company";
-import { getIcon } from "@/lib/icons";
-
-const STATS = [
-  { value: "5", label: "Core services" },
-  { value: "100%", label: "Tailored to your business" },
-  { value: "24h", label: "Response time" },
-];
+import OrbitMark from "@/components/OrbitMark";
+import ClosingCta from "@/components/ui/ClosingCta";
+import { CORE_SERVICES, INDUSTRIES, PROCESS_STEPS } from "@/lib/company";
 
 const GETTING_STARTED = [
   { title: "Tell us your idea", text: "A free call to understand your business and goals." },
   { title: "Get a clear proposal", text: "Fixed scope, timeline and price before any build starts." },
-  { title: "See progress every week", text: "Live demos so you always know what's being built." },
+  { title: "See progress every week", text: "Live demos, so you always know what's being built." },
 ];
 
 const REASONS = [
@@ -44,292 +27,203 @@ const REASONS = [
   {
     icon: ShieldCheck,
     title: "Secure by design",
-    text: "Role-based access, audit logs and encrypted data from day one, not added as an afterthought.",
+    text: "Role-based access, audit logs and encrypted data from day one.",
   },
   {
     icon: Clock,
-    title: "24h response",
-    text: "Talk directly to the people building your product, and get answers within a day.",
+    title: "Replies within 24 hours",
+    text: "Talk directly to the people building your product.",
   },
   {
     icon: TrendingUp,
     title: "Grows with you",
-    text: "Architectures that handle one branch or one hundred as your business expands.",
+    text: "Systems that handle one branch or one hundred as your business expands.",
   },
   {
     icon: Handshake,
-    title: "Long-term support",
-    text: "Maintenance, upgrades and priority help after launch, as your technology partner.",
+    title: "Support after launch",
+    text: "Maintenance, upgrades and priority help, for as long as you need us.",
   },
 ];
+
+const container = "mx-auto max-w-7xl px-6";
+const textLink =
+  "rounded-sm text-[15px] font-semibold text-flare underline decoration-flare/40 underline-offset-[6px] transition-colors hover:decoration-flare focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-flare";
 
 export default function HomePage() {
   return (
     <>
-      {/* ═══════════ HERO ═══════════ */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-brand-50/70 to-white pb-20 pt-32 md:pb-24 md:pt-40">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-              Accepting new projects
-            </p>
-            <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-              Smart Solutions.
-              <br />
-              <span className="text-brand-600">Greater Possibilities.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-              {COMPANY.hook} We build custom software, web &amp; mobile apps, CRM &amp; ERP systems and AI
-              solutions for growing businesses.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/contact">
-                Start Your Project <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </ButtonLink>
-              <ButtonLink href="/services" variant="secondary">
-                Explore Services
-              </ButtonLink>
-            </div>
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-slate-200 pt-8">
-              {STATS.map((s) => (
-                <div key={s.label} className="flex flex-col">
-                  <dt className="text-sm text-slate-500">{s.label}</dt>
-                  <dd className="order-first text-3xl font-bold tracking-tight text-ink">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+      {/* ═══════════ HERO: the logo's orbit, drawn large ═══════════ */}
+      <section className="relative overflow-hidden pt-32 md:pt-40">
+        <OrbitMark className="pointer-events-none absolute -right-44 top-16 w-[540px] opacity-35 sm:opacity-50 md:-right-36 md:top-8 md:w-[680px] lg:top-40 lg:-right-40 lg:opacity-100 xl:-right-16 2xl:right-[2%]" />
 
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.18)] sm:p-8">
-              <p className="text-sm font-semibold text-brand-600">How to get started</p>
-              <h2 className="mt-2 text-xl font-bold text-ink">From first call to working software</h2>
-              <ol className="mt-6 space-y-5">
-                {GETTING_STARTED.map((step, i) => (
-                  <li key={step.title} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-semibold text-ink">{step.title}</p>
-                      <p className="mt-0.5 text-[15px] text-slate-600">{step.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-7 grid gap-2 border-t border-slate-100 pt-6 sm:grid-cols-2">
-                <a
-                  href={COMPANY.contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-slate-50"
-                >
-                  <MessageCircle className="h-4 w-4 text-[#25d366]" aria-hidden="true" />
-                  WhatsApp us
-                </a>
-                <a
-                  href={COMPANY.contact.emailHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-slate-50"
-                >
-                  <Mail className="h-4 w-4 text-brand-600" aria-hidden="true" />
-                  Email us
-                </a>
-              </div>
-            </div>
+        <div className={`${container} relative`}>
+          <h1 className="font-wide max-w-5xl text-[clamp(2.25rem,5.6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-chrome">
+            Smart solutions.
+            <br />
+            Greater possibilities.
+          </h1>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-steel md:text-xl">
+            Custom software, web and mobile apps, CRM and ERP systems, and AI tools for growing businesses.
+            Bring us the idea; we&apos;ll build the system that runs it.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <ButtonLink href="/contact">Start your project</ButtonLink>
+            <ButtonLink href="/services" variant="secondary">
+              See what we build
+            </ButtonLink>
           </div>
+          <p className="mt-5 text-sm text-steel">We reply within 24 hours, by WhatsApp or email.</p>
+        </div>
+
+        {/* How to get started: a real sequence, so it is numbered */}
+        <div className={`${container} relative mt-24 md:mt-32`}>
+          <ol className="grid border-t border-line md:grid-cols-3">
+            {GETTING_STARTED.map((step, i) => (
+              <li
+                key={step.title}
+                className="border-b border-line py-7 md:border-b-0 md:py-9 md:pr-10 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:pl-10"
+              >
+                <p className="font-wide text-sm font-medium text-comet">{i + 1}</p>
+                <p className="mt-3 text-lg font-semibold text-chrome">{step.title}</p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-steel">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* ═══════════ SERVICES ═══════════ */}
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal y={12}>
-            <SectionHeader
-              eyebrow="Our services"
-              title="Five services, one integrated partner"
-              description="From bespoke software to intelligent automation, every solution is built to work together, never in isolation."
-              action={
+      {/* ═══════════ SERVICES: an index, not a card grid ═══════════ */}
+      <section className="border-t border-line py-24 md:py-32">
+        <div className={container}>
+          <SectionHeader
+            title="Five ways we help your business run better"
+            action={
+              <Link href="/services" className={textLink}>
+                All services in detail
+              </Link>
+            }
+          />
+          <ul className="mt-14 border-t border-line">
+            {CORE_SERVICES.map((s) => (
+              <li key={s.id}>
                 <Link
-                  href="/services"
-                  className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand-700 hover:text-brand-800"
+                  href={`/services#${s.id}`}
+                  className="group relative grid gap-4 border-b border-line py-9 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-flare md:grid-cols-12 md:gap-8"
                 >
-                  View all services <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <h3 className="font-wide text-2xl font-semibold leading-tight text-chrome transition-colors group-hover:text-flare md:col-span-5 lg:text-[1.75rem]">
+                    {s.title}
+                  </h3>
+                  <p className="max-w-xl text-[15px] leading-relaxed text-steel md:col-span-5 md:text-base">
+                    {s.summary}
+                  </p>
+                  <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-steel/80 md:col-span-2 md:flex-col md:items-end md:text-right">
+                    {s.stack.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                  {/* Comet underline traces the row on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-px left-0 h-px w-0 bg-gradient-to-r from-comet to-flare transition-[width] duration-500 ease-out group-hover:w-full"
+                  />
                 </Link>
-              }
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {CORE_SERVICES.map((s) => {
-              const Icon = getIcon(s.id);
-              return (
-                <Reveal key={s.id} y={12}>
-                  <Link
-                    href={`/services#${s.id}`}
-                    className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-7 transition-[border-color,box-shadow] hover:border-brand-200 hover:shadow-[0_12px_32px_-16px_rgba(15,23,42,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-                  >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-5 text-lg font-semibold text-ink">{s.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{s.summary}</p>
-                    <ul className="mt-5 space-y-2">
-                      {s.deliverables.map((d) => (
-                        <li key={d} className="flex gap-2.5 text-sm text-slate-700">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-brand-700">
-                      Learn more
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                    </span>
-                  </Link>
-                </Reveal>
-              );
-            })}
-
-            {/* Fills the sixth grid slot with a direct prompt */}
-            <Reveal y={12}>
-              <div className="flex h-full flex-col justify-center rounded-xl bg-brand-700 p-7 text-white">
-                <h3 className="text-lg font-semibold">Not sure what you need?</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-brand-100">
-                  Tell us about your business and we&apos;ll recommend the right solution, free of charge.
-                </p>
-                <div className="mt-6">
-                  <ButtonLink href="/contact" variant="inverse">
-                    Get free advice
-                  </ButtonLink>
-                </div>
-              </div>
-            </Reveal>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl text-lg text-steel">
+              <span className="text-chrome">Not sure what you need?</span> Tell us about your business and
+              we&apos;ll recommend the right solution, free.
+            </p>
+            <ButtonLink href="/contact" variant="secondary">
+              Get free advice
+            </ButtonLink>
           </div>
         </div>
       </section>
 
       {/* ═══════════ WHY ORELIX ═══════════ */}
-      <section className="border-y border-slate-200 bg-slate-50 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal y={12}>
-            <SectionHeader
-              align="center"
-              eyebrow="Why ORELIX"
-              title="Why businesses trust us"
-              description="Six reasons businesses trust us with the systems they run on every day."
-            />
-          </Reveal>
-          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="border-t border-line bg-panel/50 py-24 md:py-32">
+        <div className={container}>
+          <SectionHeader title="Why businesses trust us" />
+          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {REASONS.map(({ icon: Icon, title, text }) => (
-              <Reveal key={title} y={12}>
-                <div>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-brand-600">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-semibold text-ink">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{text}</p>
-                </div>
-              </Reveal>
+              <div key={title} className="bg-void p-8">
+                <Icon className="h-6 w-6 text-flare" strokeWidth={1.6} aria-hidden="true" />
+                <h3 className="mt-6 text-lg font-semibold text-chrome">{title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-steel">{text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ═══════════ INDUSTRIES ═══════════ */}
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal y={12}>
-            <SectionHeader
-              eyebrow="Industries"
-              title="Whatever you run, we'll make it smarter"
-              description="See what we can build for your industry, then let's shape it around your business."
-              action={
-                <Link
-                  href="/industries"
-                  className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand-700 hover:text-brand-800"
-                >
-                  Explore all industries <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              }
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {INDUSTRIES.map((ind) => {
-              const Icon = getIcon(ind.id);
-              return (
-                <Reveal key={ind.id} y={12}>
-                  <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-7">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <h3 className="text-lg font-semibold text-ink">{ind.title}</h3>
-                    </div>
-                    <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{ind.summary}</p>
-                    <ul className="mt-5 flex flex-wrap gap-2 pt-1">
-                      {ind.solutions.map((sol) => (
-                        <li key={sol} className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
-                          {sol}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Reveal>
-              );
-            })}
+      <section className="border-t border-line py-24 md:py-32">
+        <div className={container}>
+          <SectionHeader
+            title="Whatever you run, we'll make it smarter"
+            action={
+              <Link href="/industries" className={textLink}>
+                Explore industries
+              </Link>
+            }
+          />
+          <div className="mt-14 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+            {INDUSTRIES.map((ind) => (
+              <article key={ind.id} className="border-t border-line py-8">
+                <h3 className="font-wide text-lg font-semibold text-chrome">{ind.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-steel">{ind.summary}</p>
+                <p className="mt-4 text-sm text-flare">{ind.solutions.join(", ")}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════ PROCESS ═══════════ */}
-      <section className="border-y border-slate-200 bg-slate-50 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal y={12}>
-            <SectionHeader
-              align="center"
-              eyebrow="How we work"
-              title="From idea to launch, without the guesswork"
-              description="A clear, four-stage process with weekly checkpoints, so you always know what is being built and why."
-            />
-          </Reveal>
-          <Reveal y={12}>
-            <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {PROCESS_STEPS.map((p) => (
-                <li key={p.step} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-7">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white">
-                      {p.step}
-                    </span>
-                    <span className="text-sm font-medium text-slate-500">{p.duration}</span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold text-ink">{p.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{p.description}</p>
-                  <p className="mt-auto border-t border-slate-100 pt-4 text-sm text-slate-700">
-                    <span className="font-semibold text-ink">You get: </span>
-                    {p.deliverable}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+      {/* ═══════════ PROCESS: a timeline, since it is a sequence ═══════════ */}
+      <section className="border-t border-line bg-panel/50 py-24 md:py-32">
+        <div className={container}>
+          <SectionHeader
+            title="From idea to launch, without the guesswork"
+            description="Four stages with weekly check-ins, so you always know what is being built and why."
+          />
+          <ol className="relative mt-16 grid gap-12 border-l border-line pl-8 lg:grid-cols-4 lg:gap-10 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-10">
+            {PROCESS_STEPS.map((p, i) => (
+              <li key={p.step} className="relative">
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[39px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-comet lg:-top-[47px] lg:left-0 ${
+                    i === 0 ? "bg-comet shadow-[0_0_16px_4px_rgba(109,91,255,0.55)]" : "bg-void"
+                  }`}
+                />
+                <p className="text-sm text-steel">
+                  <span className="font-wide font-medium text-comet">{p.step}</span>
+                  <span className="ml-3">{p.duration}</span>
+                </p>
+                <h3 className="mt-4 font-wide text-xl font-semibold text-chrome">{p.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-steel">{p.description}</p>
+                <p className="mt-5 text-sm text-chrome">
+                  <span className="text-steel">You get: </span>
+                  {p.deliverable}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       {/* ═══════════ FAQ ═══════════ */}
-      <section className="py-20 md:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12">
+      <section className="border-t border-line py-24 md:py-32">
+        <div className={`${container} grid gap-12 lg:grid-cols-12`}>
           <div className="lg:col-span-4">
-            <SectionHeader
-              eyebrow="FAQ"
-              title="Frequently asked questions"
-              description="Everything you need to know before starting your project."
-            />
-            <p className="mt-6 text-[15px] text-slate-600">
-              Still have a question?{" "}
-              <Link href="/contact" className="font-semibold text-brand-700 underline-offset-4 hover:underline">
-                Get in touch
+            <SectionHeader title="Questions, answered" />
+            <p className="mt-6 text-[15px] text-steel">
+              Something else on your mind?{" "}
+              <Link href="/contact" className={textLink}>
+                Ask us directly
               </Link>
-              .
             </p>
           </div>
           <div className="lg:col-span-8">
@@ -338,27 +232,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══════════ CTA ═══════════ */}
-      <section className="pb-20 md:pb-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="rounded-2xl bg-brand-700 px-6 py-14 text-center sm:px-12 sm:py-16">
-            <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Let&apos;s build something great together
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-brand-100">
-              Get a free consultation on your next software system, app or AI solution.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <ButtonLink href="/contact" variant="inverse">
-                Start a Conversation <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </ButtonLink>
-              <ButtonLink href={COMPANY.contact.whatsappHref} variant="outline-inverse" external>
-                Chat on WhatsApp
-              </ButtonLink>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ClosingCta
+        title="Let's build something amazing together."
+        text="Get a free consultation on your next software system, app or AI solution."
+      />
     </>
   );
 }

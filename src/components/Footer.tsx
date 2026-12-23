@@ -13,25 +13,25 @@ function FacebookIcon({ className = "" }: { className?: string }) {
 }
 
 function ColumnTitle({ children }: { children: string }) {
-  return <h2 className="text-sm font-semibold text-ink">{children}</h2>;
+  return <h2 className="text-sm font-semibold text-chrome">{children}</h2>;
 }
 
-const linkClass = "text-slate-600 transition-colors hover:text-brand-700";
+const linkClass = "text-steel transition-colors hover:text-flare";
 
 export default function Footer() {
   const { contact } = COMPANY;
   return (
-    <footer className="border-t border-slate-200 bg-slate-50">
+    <footer className="border-t border-line bg-panel">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-12">
         <div className="space-y-5 sm:col-span-2 lg:col-span-4">
           <BrandLogo size="md" />
-          <p className="max-w-sm text-[15px] leading-relaxed text-slate-600">{COMPANY.closingLine}</p>
+          <p className="max-w-sm text-[15px] leading-relaxed text-steel">{COMPANY.closingLine}</p>
           <a
             href={contact.facebookHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="ORELIX on Facebook"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white/[0.03] text-steel transition-colors hover:border-comet hover:text-flare focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
           >
             <FacebookIcon className="h-4 w-4" />
           </a>
@@ -68,26 +68,26 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-[15px]">
             <li>
               <a href={contact.emailHref} className={`inline-flex items-center gap-2.5 ${linkClass}`}>
-                <Mail className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-steel/70" aria-hidden="true" />
                 {contact.email}
               </a>
             </li>
             <li>
               <a href={contact.phoneHref} className={`inline-flex items-center gap-2.5 ${linkClass}`}>
-                <Phone className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-steel/70" aria-hidden="true" />
                 {contact.phoneDisplay}
               </a>
             </li>
-            <li className="inline-flex items-center gap-2.5 text-slate-600">
-              <MapPin className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <li className="inline-flex items-center gap-2.5 text-steel">
+              <MapPin className="h-4 w-4 shrink-0 text-steel/70" aria-hidden="true" />
               {contact.location}
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-slate-200">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 text-sm text-steel sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} ORELIX. All rights reserved.</p>
           <p>{COMPANY.motto}</p>
         </div>

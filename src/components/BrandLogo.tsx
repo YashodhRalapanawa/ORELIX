@@ -7,16 +7,17 @@ interface BrandLogoProps {
   emblemOnly?: boolean;
 }
 
+/** Heights for the full chrome logo (730×191) and the emblem alone. */
 const SIZE = {
-  sm: { emblem: "h-8 w-8", text: "text-lg" },
-  md: { emblem: "h-9 w-9", text: "text-xl" },
-  lg: { emblem: "h-11 w-11", text: "text-2xl" },
+  sm: { logo: "h-7", emblem: "h-8 w-8" },
+  md: { logo: "h-9", emblem: "h-9 w-9" },
+  lg: { logo: "h-11", emblem: "h-11 w-11" },
 };
 
 /**
- * ORELIX logo for light backgrounds: the emblem image plus the wordmark set
- * in dark text (the full chrome logo PNG is too faint on white).
- * Uses `withBasePath` so the image resolves under a GitHub Pages subpath too.
+ * ORELIX logo for the dark Orbit design: the original chrome logo artwork,
+ * which is made for dark backgrounds. Uses `withBasePath` so the image
+ * resolves under a GitHub Pages subpath too.
  */
 export default function BrandLogo({
   className = "",
@@ -28,18 +29,26 @@ export default function BrandLogo({
     <Link
       href="/"
       aria-label="ORELIX home"
-      className={`inline-flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600 ${className}`}
+      className={`inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-flare ${className}`}
     >
-      <img
-        src={withBasePath("/orelix-emblem.png")}
-        alt=""
-        width={204}
-        height={204}
-        decoding="async"
-        className={`${s.emblem} select-none object-contain`}
-      />
-      {!emblemOnly && (
-        <span className={`${s.text} font-bold tracking-[0.14em] text-ink`}>ORELIX</span>
+      {emblemOnly ? (
+        <img
+          src={withBasePath("/orelix-emblem.png")}
+          alt=""
+          width={204}
+          height={204}
+          decoding="async"
+          className={`${s.emblem} select-none object-contain`}
+        />
+      ) : (
+        <img
+          src={withBasePath("/orelix-logo.png")}
+          alt=""
+          width={730}
+          height={191}
+          decoding="async"
+          className={`${s.logo} w-auto select-none object-contain`}
+        />
       )}
     </Link>
   );

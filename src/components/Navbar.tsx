@@ -62,8 +62,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow ${
-        scrolled || mobileOpen ? "border-slate-200 shadow-sm" : "border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-void/80 backdrop-blur-md transition-shadow ${
+        scrolled || mobileOpen ? "border-line" : "border-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:h-[72px]">
@@ -74,8 +74,8 @@ export default function Navbar() {
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(pathname, item.href);
             const isServices = item.href === "/services";
-            const linkClass = `rounded-md px-3 py-2 text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
-              active ? "text-brand-700" : "text-slate-600 hover:text-ink"
+            const linkClass = `rounded-md px-3 py-2 text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare ${
+              active ? "text-chrome" : "text-steel hover:text-chrome"
             }`;
 
             if (!isServices) {
@@ -102,7 +102,7 @@ export default function Navbar() {
                   aria-expanded={servicesOpen}
                   aria-controls="services-menu"
                   onClick={() => setServicesOpen((v) => !v)}
-                  className="rounded-md p-1 text-slate-500 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand-600"
+                  className="rounded-md p-1 text-steel hover:text-chrome focus-visible:outline-2 focus-visible:outline-flare"
                 >
                   <ChevronDown
                     className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`}
@@ -112,7 +112,7 @@ export default function Navbar() {
 
                 {servicesOpen && (
                   <div id="services-menu" className="absolute left-1/2 top-full w-[420px] -translate-x-1/2 pt-3">
-                    <ul className="rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+                    <ul className="rounded-xl border border-line bg-panel p-2 shadow-2xl shadow-black/50">
                       {CORE_SERVICES.map((s) => {
                         const Icon = getIcon(s.id);
                         return (
@@ -120,14 +120,14 @@ export default function Navbar() {
                             <Link
                               href={`/services#${s.id}`}
                               onClick={() => setServicesOpen(false)}
-                              className="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-brand-600"
+                              className="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-white/[0.04] focus-visible:outline-2 focus-visible:outline-flare"
                             >
-                              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+                              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-comet/15 text-flare">
                                 <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                               </span>
                               <span>
-                                <span className="block text-sm font-semibold text-ink">{s.title}</span>
-                                <span className="mt-0.5 line-clamp-1 block text-[13px] text-slate-500">{s.summary}</span>
+                                <span className="block text-sm font-semibold text-chrome">{s.title}</span>
+                                <span className="mt-0.5 line-clamp-1 block text-[13px] text-steel">{s.summary}</span>
                               </span>
                             </Link>
                           </li>
@@ -144,7 +144,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/contact"
-            className="hidden rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 md:inline-flex"
+            className="hidden rounded-full bg-comet px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5a47f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare md:inline-flex"
           >
             Start a Project
           </Link>
@@ -155,7 +155,7 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-ink transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-chrome transition-colors hover:bg-white/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
@@ -166,7 +166,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto border-t border-slate-200 bg-white px-6 pb-10 pt-4 md:hidden"
+          className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto border-t border-line bg-void px-6 pb-10 pt-4 md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {NAV_ITEMS.map((item) => {
@@ -177,7 +177,7 @@ export default function Navbar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
-                  className={`border-b border-slate-100 py-4 text-lg font-medium ${active ? "text-brand-700" : "text-ink"}`}
+                  className={`border-b border-line py-4 text-lg font-medium ${active ? "text-flare" : "text-chrome"}`}
                 >
                   {item.label}
                 </Link>
@@ -187,7 +187,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            className="mt-8 flex items-center justify-center rounded-lg bg-brand-600 px-6 py-3.5 text-base font-semibold text-white hover:bg-brand-700"
+            className="mt-8 flex items-center justify-center rounded-full bg-comet px-6 py-3.5 text-base font-semibold text-white hover:bg-[#5a47f0]"
           >
             Start a Project
           </Link>
