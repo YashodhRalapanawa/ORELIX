@@ -13,7 +13,7 @@ function FacebookIcon({ className = "" }: { className?: string }) {
 }
 
 function ColumnTitle({ children }: { children: string }) {
-  return <h2 className="text-sm font-semibold text-chrome">{children}</h2>;
+  return <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">{children}</h2>;
 }
 
 const linkClass = "text-steel transition-colors hover:text-flare";
@@ -21,7 +21,7 @@ const linkClass = "text-steel transition-colors hover:text-flare";
 export default function Footer() {
   const { contact } = COMPANY;
   return (
-    <footer className="border-t border-line bg-panel">
+    <footer className="mt-12 border-t border-line">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-12">
         <div className="space-y-5 sm:col-span-2 lg:col-span-4">
           <BrandLogo size="md" />

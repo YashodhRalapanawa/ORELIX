@@ -2,10 +2,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const VARIANTS = {
-  /** Solid comet violet: the one main action in a view */
-  primary: "bg-comet text-white hover:bg-[#5a47f0] focus-visible:outline-flare",
-  /** Quiet outline for the secondary action */
-  secondary: "border border-line text-chrome hover:border-steel/60 hover:bg-white/[0.04] focus-visible:outline-flare",
+  /** Bright white pill: the one main action in a view */
+  primary: "bg-chrome text-void hover:-translate-y-0.5 hover:bg-white focus-visible:outline-flare",
+  /** Quiet glass outline for the secondary action */
+  secondary: "border border-white/25 text-chrome hover:bg-white/10 focus-visible:outline-flare",
 };
 
 interface ButtonLinkProps {
@@ -23,7 +23,7 @@ export default function ButtonLink({
   external = false,
   className = "",
 }: ButtonLinkProps) {
-  const cls = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${VARIANTS[variant]} ${className}`;
+  const cls = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-[transform,background-color,color] focus-visible:outline-2 focus-visible:outline-offset-2 ${VARIANTS[variant]} ${className}`;
 
   if (external) {
     return (

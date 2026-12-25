@@ -44,14 +44,14 @@ const textLink =
 export default function ServicesPage() {
   return (
     <>
-      <PageHero lines={["Everything your business", "needs to run smarter."]}>
+      <PageHero label="Services" lines={["Everything your business", "needs to run smarter."]}>
         <p>{COMPANY.hook}</p>
         <nav aria-label="Jump to a service" className="mt-9 flex flex-wrap gap-2">
           {CORE_SERVICES.map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="rounded-full border border-line px-4 py-2 text-sm font-medium text-chrome transition-colors hover:border-comet hover:text-flare focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
+              className="rounded-full border border-white/25 bg-white/[0.06] px-4 py-2 text-sm font-medium text-chrome backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
             >
               {s.shortTitle}
             </a>
@@ -74,7 +74,7 @@ export default function ServicesPage() {
                 <Icon className="h-7 w-7 text-flare" strokeWidth={1.6} aria-hidden="true" />
                 <h2
                   id={`${s.id}-title`}
-                  className="font-wide mt-6 text-3xl font-semibold leading-[1.1] tracking-tight text-chrome sm:text-4xl"
+                  className="font-wide mt-6 text-3xl font-medium leading-[1.1] tracking-tight text-chrome sm:text-4xl"
                 >
                   {s.title}
                 </h2>
@@ -116,17 +116,17 @@ export default function ServicesPage() {
                 key={m.title}
                 className={`relative flex flex-col rounded-2xl border p-8 ${
                   m.featured
-                    ? "border-comet bg-void shadow-[0_0_0_1px_rgba(109,91,255,0.35),0_30px_80px_-40px_rgba(109,91,255,0.7)]"
+                    ? "border-comet bg-void shadow-[0_0_0_1px_rgba(140,123,255,0.35),0_30px_80px_-40px_rgba(140,123,255,0.7)]"
                     : "border-line bg-void"
                 }`}
               >
                 {m.featured && (
-                  <p className="absolute -top-3 left-8 rounded-full bg-comet px-3 py-1 text-xs font-semibold text-white">
+                  <p className="absolute -top-3 left-8 rounded-full bg-chrome px-3 py-1 text-xs font-medium text-void">
                     Most chosen
                   </p>
                 )}
                 <p className="text-sm text-steel">{m.cadence}</p>
-                <h3 className="font-wide mt-3 text-xl font-semibold text-chrome">{m.title}</h3>
+                <h3 className="font-wide mt-3 text-xl font-medium text-chrome">{m.title}</h3>
                 <p className="mt-4 text-[15px] leading-relaxed text-steel">{m.description}</p>
                 <ul className="mt-7 space-y-3 border-t border-line pt-6">
                   {m.includes.map((inc) => (
@@ -140,7 +140,7 @@ export default function ServicesPage() {
                   href="/contact"
                   className={`mt-9 inline-flex items-center justify-center rounded-full px-6 py-3 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare ${
                     m.featured
-                      ? "bg-comet text-white hover:bg-[#5a47f0]"
+                      ? "bg-chrome text-void hover:bg-white"
                       : "border border-line text-chrome hover:border-steel/60 hover:bg-white/[0.04]"
                   }`}
                 >

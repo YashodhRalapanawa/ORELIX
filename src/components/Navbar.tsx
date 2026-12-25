@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import BrandLogo from "@/components/BrandLogo";
+import { withBasePath } from "@/lib/basePath";
 import { CORE_SERVICES, NAV_ITEMS } from "@/lib/company";
 import { getIcon } from "@/lib/icons";
 
@@ -61,21 +61,32 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b bg-void/80 backdrop-blur-md transition-shadow ${
-        scrolled || mobileOpen ? "border-line" : "border-transparent"
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:h-[72px]">
-        <BrandLogo size="sm" />
+    <header className="fixed inset-x-3 top-3 z-50 md:inset-x-3.5 md:top-3.5">
+      {/* Floats transparently over the sky; turns to frosted glass once you scroll */}
+      <div
+        className={`relative flex h-16 items-center justify-between rounded-2xl border px-4 transition-[background-color,border-color,backdrop-filter] duration-300 md:h-[72px] md:px-6 ${
+          scrolled || mobileOpen ? "border-white/10 bg-void/70 backdrop-blur-xl" : "border-transparent"
+        }`}
+      >
+        <Link
+          href="/"
+          aria-label="ORELIX home"
+          className="inline-flex items-center gap-2.5 rounded-md text-[15px] font-semibold tracking-[0.04em] text-chrome focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-flare"
+        >
+          <img src={withBasePath("/orelix-emblem.png")} alt="" width={204} height={204} className="h-7 w-7 object-contain" />
+          ORELIX
+        </Link>
 
-        {/* Desktop navigation */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+        {/* Desktop navigation: a frosted pill, the current page in white */}
+        <nav
+          aria-label="Main navigation"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.08] p-1 backdrop-blur-md md:flex"
+        >
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(pathname, item.href);
             const isServices = item.href === "/services";
-            const linkClass = `rounded-md px-3 py-2 text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare ${
-              active ? "text-chrome" : "text-steel hover:text-chrome"
+            const linkClass = `rounded-full px-4 py-2 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare ${
+              active ? "bg-chrome font-medium text-void" : "text-chrome/75 hover:text-chrome"
             }`;
 
             if (!isServices) {
@@ -102,7 +113,7 @@ export default function Navbar() {
                   aria-expanded={servicesOpen}
                   aria-controls="services-menu"
                   onClick={() => setServicesOpen((v) => !v)}
-                  className="rounded-md p-1 text-steel hover:text-chrome focus-visible:outline-2 focus-visible:outline-flare"
+                  className="rounded-full p-1 pr-2 text-chrome/75 hover:text-chrome focus-visible:outline-2 focus-visible:outline-flare"
                 >
                   <ChevronDown
                     className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`}
@@ -112,7 +123,7 @@ export default function Navbar() {
 
                 {servicesOpen && (
                   <div id="services-menu" className="absolute left-1/2 top-full w-[420px] -translate-x-1/2 pt-3">
-                    <ul className="rounded-xl border border-line bg-panel p-2 shadow-2xl shadow-black/50">
+                    <ul className="rounded-2xl border border-white/10 bg-void/90 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl">
                       {CORE_SERVICES.map((s) => {
                         const Icon = getIcon(s.id);
                         return (
@@ -144,9 +155,10 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/contact"
-            className="hidden rounded-full bg-comet px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5a47f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare md:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-chrome py-2.5 pl-3.5 pr-4 text-[13px] font-medium text-void transition-transform hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare md:inline-flex"
           >
-            Start a Project
+            <span aria-hidden="true" className="anim-ping h-[7px] w-[7px] rounded-full bg-[#2fd17a]" />
+            Let&apos;s talk
           </Link>
 
           <button
@@ -155,7 +167,7 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-chrome transition-colors hover:bg-white/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-chrome backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
@@ -166,7 +178,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto border-t border-line bg-void px-6 pb-10 pt-4 md:hidden"
+          className="mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-2xl border border-white/10 bg-void/95 px-6 pb-8 pt-2 backdrop-blur-xl md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {NAV_ITEMS.map((item) => {
@@ -187,9 +199,9 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            className="mt-8 flex items-center justify-center rounded-full bg-comet px-6 py-3.5 text-base font-semibold text-white hover:bg-[#5a47f0]"
+            className="mt-8 flex items-center justify-center rounded-full bg-chrome px-6 py-3.5 text-base font-medium text-void hover:bg-white"
           >
-            Start a Project
+            Let&apos;s talk
           </Link>
         </div>
       )}
