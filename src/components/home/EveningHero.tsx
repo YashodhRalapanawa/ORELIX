@@ -9,12 +9,12 @@ const delay = (s: number): CSSProperties => ({ animationDelay: `${s}s` });
 
 /**
  * Home page opening: a full-screen, rounded "film frame" holding an evening
- * sky, the ORELIX emblem rising like a moon, the wordmark set large, and a
+ * sky, the ORELIX emblem rising like a moon, the name set large, and a
  * small card for reaching the team directly.
  */
 export default function EveningHero() {
   const { contact } = COMPANY;
-  const wordmark = withBasePath("/orelix-logo.png");
+  const wordmark = withBasePath("/orelix-wordmark.png");
   const wordmarkMask: CSSProperties = { WebkitMaskImage: `url(${wordmark})`, maskImage: `url(${wordmark})` };
 
   return (
@@ -47,7 +47,7 @@ export default function EveningHero() {
       <div
         role="img"
         aria-label="ORELIX"
-        className="absolute left-[7%] top-[15%] aspect-[730/191] w-[68vw] max-w-[700px] lg:left-[6.5%] lg:top-[21%] lg:w-[48vw]"
+        className="absolute left-[7%] top-[17%] aspect-[517/81] w-[74vw] max-w-[640px] lg:left-[6.5%] lg:top-[27%] lg:w-[40vw]"
       >
         <span className="wordmark-shape anim-rise absolute inset-0" style={{ ...wordmarkMask, ...delay(0.4) }} />
       </div>
