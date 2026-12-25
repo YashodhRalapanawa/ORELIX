@@ -14,6 +14,10 @@
   CRM and ERP systems, and AI solutions for businesses in Sri Lanka and worldwide.
 </p>
 
+<p align="center">
+  <a href="https://orelix-1.onrender.com/"><strong>Visit the website →</strong></a>
+</p>
+
 ---
 
 ## About ORELIX
@@ -67,6 +71,7 @@ long after launch.
 
 | | |
 | --- | --- |
+| **Website** | [orelix-1.onrender.com](https://orelix-1.onrender.com/) |
 | **Email** | [orelix1111@gmail.com](mailto:orelix1111@gmail.com) |
 | **Phone / WhatsApp** | [+94 78 563 7459](https://wa.me/94785637459) |
 | **Facebook** | [ORELIX](https://www.facebook.com/people/Orelix/61596718003671/) |
@@ -79,7 +84,8 @@ Free consultation, a reply within 24 hours, and no obligation.
 ## About this repository
 
 This repository holds the official ORELIX website: five pages (Home, Services, Industries, About
-and Contact) with an evening-sky design featuring the ORELIX emblem.
+and Contact) with an evening-sky design featuring the ORELIX emblem. It is live at
+**<https://orelix-1.onrender.com/>**, hosted on [Render](https://render.com).
 
 ### Built with
 
