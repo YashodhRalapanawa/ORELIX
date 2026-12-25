@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Check, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import CopyButton from "@/components/CopyButton";
 import PageHero from "@/components/ui/PageHero";
 import { COMPANY } from "@/lib/company";
 
@@ -56,16 +57,18 @@ export default function ContactPage() {
                   </span>
                 </a>
               </li>
-              <li>
-                <a href={c.emailHref} className={rowLink}>
+              <li className="flex items-center gap-3 border-b border-line">
+                {/* Jumps to the form, which sends straight to the inbox */}
+                <a href="#message-form" className={`${rowLink} min-w-0 flex-1 border-b-0`}>
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-flare">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-lg font-semibold text-chrome group-hover:text-flare">Email</span>
-                    <span className="block truncate text-sm text-steel">{c.email}</span>
+                    <span className="block truncate text-sm text-steel">{c.email} · or use the form</span>
                   </span>
                 </a>
+                <CopyButton text={c.email} what="email address" className="shrink-0" />
               </li>
               <li>
                 <a href={c.phoneHref} className={rowLink}>
@@ -95,10 +98,10 @@ export default function ContactPage() {
           </div>
 
           {/* ═══════════ MESSAGE FORM ═══════════ */}
-          <div className="rounded-2xl border border-line bg-panel/60 p-6 sm:p-9 lg:col-span-7">
+          <div id="message-form" className="scroll-mt-28 rounded-2xl border border-line bg-panel/60 p-6 sm:p-9 lg:col-span-7">
             <h2 className="font-wide text-xl font-medium text-chrome">Send us a message</h2>
             <p className="mt-2 text-[15px] text-steel">
-              Write it here, then send it through WhatsApp or your email app.
+              It goes straight to our inbox. We reply within 24 hours.
             </p>
             <div className="mt-8">
               <ContactForm />

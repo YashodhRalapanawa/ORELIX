@@ -67,10 +67,13 @@ export default function Footer() {
           <ColumnTitle>Contact</ColumnTitle>
           <ul className="mt-4 space-y-3 text-[15px]">
             <li>
-              <a href={contact.emailHref} className={`inline-flex items-center gap-2.5 ${linkClass}`}>
+              <Link
+                href="/contact#message-form"
+                className={`inline-flex items-center gap-2.5 ${linkClass}`}
+              >
                 <Mail className="h-4 w-4 shrink-0 text-steel/70" aria-hidden="true" />
                 {contact.email}
-              </a>
+              </Link>
             </li>
             <li>
               <a href={contact.phoneHref} className={`inline-flex items-center gap-2.5 ${linkClass}`}>

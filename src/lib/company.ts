@@ -25,6 +25,11 @@ export const COMPANY = {
   contact: {
     email: "orelix1111@gmail.com",
     emailHref: "mailto:orelix1111@gmail.com",
+    /**
+     * Web3Forms access key: the contact form sends messages to the ORELIX inbox
+     * through it. It is public by design (it can only deliver mail to this inbox).
+     */
+    formAccessKey: "af930da1-1a3b-46c7-a535-6e50988af706",
     phoneDisplay: "+94 78 563 7459",
     phoneHref: "tel:+94785637459",
     whatsappNumber: "94785637459",
