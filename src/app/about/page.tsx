@@ -36,7 +36,7 @@ const FACTS = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero lines={["Innovating", "beyond limits."]}>
+      <PageHero label="About us" lines={["Innovating", "beyond limits."]}>
         <p>
           ORELIX was built on a simple conviction: your business deserves technology that works smarter. We combine
           custom software, web and mobile apps, CRM and ERP systems, and applied AI to turn ambitious ideas into
@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div className="grid gap-14 lg:grid-cols-3 lg:gap-12">
             {COMPANY.pillars.map((p) => (
               <div key={p.title}>
-                <p className="font-wide text-4xl font-semibold tracking-tight text-chrome sm:text-5xl lg:text-4xl xl:text-[2.75rem]">{p.title}</p>
+                <p className="font-wide text-4xl font-medium tracking-tight text-chrome sm:text-5xl lg:text-4xl xl:text-[2.75rem]">{p.title}</p>
                 <span aria-hidden="true" className="mt-6 block h-px w-16 bg-gradient-to-r from-comet to-flare" />
                 <p className="mt-6 text-base leading-relaxed text-steel">{p.description}</p>
               </div>
@@ -69,7 +69,7 @@ export default function AboutPage() {
           <dl className="lg:col-span-7">
             {PRINCIPLES.map(({ title, text }) => (
               <div key={title} className="border-t border-line py-8 first:border-t-0 first:pt-0">
-                <dt className="font-wide text-xl font-semibold text-chrome">{title}</dt>
+                <dt className="font-wide text-xl font-medium text-chrome">{title}</dt>
                 <dd className="mt-3 text-base leading-relaxed text-steel">{text}</dd>
               </div>
             ))}
@@ -97,7 +97,7 @@ export default function AboutPage() {
             {FACTS.map((f) => (
               <div key={f.label} className="flex flex-col-reverse bg-void p-7">
                 <dt className="mt-2 text-sm leading-snug text-steel">{f.label}</dt>
-                <dd className="font-wide text-2xl font-semibold text-chrome">{f.value}</dd>
+                <dd className="font-wide text-2xl font-medium text-chrome">{f.value}</dd>
               </div>
             ))}
           </dl>

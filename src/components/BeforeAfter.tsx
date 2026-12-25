@@ -81,7 +81,7 @@ export default function BeforeAfter() {
           </tbody>
         </table>
 
-        <h3 className="font-wide mt-24 text-xl font-semibold text-chrome">Every project comes with</h3>
+        <h3 className="font-wide mt-24 text-xl font-medium text-chrome">Every project comes with</h3>
         <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {PROMISES.map(({ title, text }) => (
             <li key={title} className="bg-void p-7">

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function IndustriesPage() {
   return (
     <>
-      <PageHero lines={["Built for your industry.", "Shaped for your business."]}>
+      <PageHero label="Industries" lines={["Built for your industry.", "Shaped for your business."]}>
         <p>
           Every sector has its own headaches. Here&apos;s how we turn them into smooth, automated systems that save
           time and grow revenue.
@@ -25,7 +25,7 @@ export default function IndustriesPage() {
             <a
               key={ind.id}
               href={`#${ind.id}`}
-              className="rounded-full border border-line px-4 py-2 text-sm font-medium text-chrome transition-colors hover:border-comet hover:text-flare focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
+              className="rounded-full border border-white/25 bg-white/[0.06] px-4 py-2 text-sm font-medium text-chrome backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
             >
               {ind.title}
             </a>
@@ -47,7 +47,7 @@ export default function IndustriesPage() {
               <Icon className="h-7 w-7 text-flare" strokeWidth={1.6} aria-hidden="true" />
               <h2
                 id={`${ind.id}-title`}
-                className="font-wide mt-6 text-2xl font-semibold leading-tight tracking-tight text-chrome sm:text-3xl"
+                className="font-wide mt-6 text-2xl font-medium leading-tight tracking-tight text-chrome sm:text-3xl"
               >
                 {ind.title}
               </h2>

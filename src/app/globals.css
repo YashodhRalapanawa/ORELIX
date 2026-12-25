@@ -1,22 +1,33 @@
 @import "tailwindcss";
 
-/* ORELIX "Orbit" design: the logo's chrome ring and violet comet on deep space. */
+/* ORELIX "Evening" design: the emblem rising in a starlit evening sky. */
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Wide display face that echoes the extended ORELIX wordmark */
-  --font-wide: "Unbounded", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Display headings: the same face, set tight */
+  --font-wide: "Geist", ui-sans-serif, system-ui, sans-serif;
+  /* Small uppercase labels, e.g. "(We are ORELIX)" */
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-void: #070812; /* page background */
-  --color-panel: #0e1022; /* raised surfaces and alternate sections */
-  --color-line: #222644; /* borders and dividers */
-  --color-chrome: #f4f4fa; /* main text */
-  --color-steel: #9aa0bd; /* secondary text */
-  --color-comet: #6d5bff; /* primary actions, the logo's comet */
-  --color-flare: #b9b0ff; /* links, icons and focus rings */
+  --color-void: #0b0a1f; /* page background: deep evening indigo */
+  --color-panel: #15123a; /* raised surfaces and alternate sections */
+  --color-line: #2b2752; /* borders and dividers */
+  --color-chrome: #f5f7fc; /* main text */
+  --color-steel: #b4b1d2; /* secondary text */
+  --color-comet: #8c7bff; /* the logo's comet violet */
+  --color-flare: #cfc7ff; /* links, icons and focus rings */
+  --color-dusk: #3d2f7a; /* the purple band of the sky */
+  --color-ember: #f08a66; /* sunset orange-pink */
+  --color-glow: #ffbf7a; /* warm horizon light */
 }
 
 :root {
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  h1, h2, h3, .font-wide {
+    letter-spacing: -0.035em;
+  }
 }
 
 html {
@@ -24,7 +35,7 @@ html {
   color: var(--color-chrome);
   scroll-behavior: smooth;
   color-scheme: dark;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -43,28 +54,227 @@ body {
 }
 
 ::selection {
-  background-color: rgba(109, 91, 255, 0.5);
+  background-color: rgba(140, 123, 255, 0.5);
   color: #ffffff;
 }
 
-/* ───────────────────────── Orbit comet ─────────────────────────
-   Dash and gap add up to the path's length (1), so the comet repeats once
-   per lap. On the home page it sweeps exactly one lap on load, then rests
-   across the front of the ring, like the logo. Elsewhere it stays still. */
+/* ───────────────────────── Logo mark ─────────────────────────
+   The real ORELIX emblem. On the home hero it comes into focus once on load,
+   then a light runs along the comet every 7s while it floats over a slowly
+   pulsing glow. Everything here is still for visitors who ask for less motion. */
 
-.orbit-comet {
-  stroke-dasharray: 0.3 0.7;
-  stroke-dashoffset: -0.14;
+/* In the components layer so layout utilities (lg:absolute, w-*) on the element win */
+@layer components {
+.logo-mark {
+  position: relative;
+  aspect-ratio: 436 / 349;
 }
 
-@keyframes comet-sweep {
-  from { stroke-dashoffset: 0.86; opacity: 0; }
-  15% { opacity: 1; }
-  to { stroke-dashoffset: -0.14; opacity: 1; }
+.logo-mark-glow {
+  position: absolute;
+  inset: -18%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(255, 214, 235, 0.3), rgba(140, 123, 255, 0.14) 55%, transparent 75%);
+}
+
+.logo-mark-float,
+.logo-mark-enter {
+  position: relative;
+  height: 100%;
+}
+
+.logo-mark-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 24px 50px rgba(140, 110, 255, 0.5)) drop-shadow(0 0 22px rgba(255, 190, 220, 0.3));
+}
+
+.logo-mark-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* A tilted band of comet-coloured light, parked off the left edge until it
+   sweeps across: a lavender glint on the chrome, a bright core on the comet */
+.logo-mark-shine-band {
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 22%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 106, 255, 0.75) 36%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(124, 106, 255, 0.75) 64%,
+    transparent
+  );
+  transform: translateX(-160%) rotate(28deg);
+  opacity: 0;
+}
+}
+
+@keyframes logo-enter {
+  from { opacity: 0; transform: scale(0.9); filter: blur(14px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes logo-shine {
+  0% { transform: translateX(-160%) rotate(28deg); opacity: 1; }
+  20% { transform: translateX(460%) rotate(28deg); opacity: 1; }
+  20.1%, 100% { transform: translateX(460%) rotate(28deg); opacity: 0; }
+}
+
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes logo-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .orbit-comet:not(.orbit-comet-still) {
-    animation: comet-sweep 2.4s var(--ease-lux) 0.3s both;
+  .logo-mark-animated .logo-mark-enter { animation: logo-enter 1.2s var(--ease-lux) 0.15s both; }
+  .logo-mark-animated .logo-mark-shine-band { animation: logo-shine 7s ease-in-out 1.3s infinite; }
+  .logo-mark-animated .logo-mark-float { animation: logo-float 8s ease-in-out 1.4s infinite; }
+  .logo-mark-animated .logo-mark-glow { animation: logo-glow 8s ease-in-out infinite; }
+}
+
+/* ───────────────────────── Evening sky ─────────────────────────
+   Shared by the home hero, the inner-page heroes and the closing panels. */
+@layer components {
+  .sky-gradient {
+    background:
+      radial-gradient(55% 38% at 64% 92%, rgba(255, 196, 120, 0.85), transparent 70%),
+      radial-gradient(80% 50% at 64% 100%, rgba(255, 120, 110, 0.55), transparent 75%),
+      linear-gradient(180deg, #0b0f33 0%, #1b1c55 22%, #3d2f7a 40%, #7a4392 55%, #c45a86 68%, #f08a66 80%, #ffbf7a 90%, #ffd9a0 100%);
+  }
+
+  /* Shading that keeps text over the sky readable */
+  .sky-shade-left {
+    background: linear-gradient(90deg, rgba(10, 8, 34, 0.7) 0%, rgba(10, 8, 34, 0.18) 42%, rgba(10, 8, 34, 0) 60%, rgba(10, 8, 34, 0.28) 100%);
+  }
+  .sky-shade-bottom {
+    background: linear-gradient(180deg, rgba(10, 8, 34, 0.25) 0%, rgba(10, 8, 34, 0) 30%, rgba(10, 8, 34, 0.32) 60%, rgba(10, 8, 34, 0.55) 82%, rgba(10, 8, 34, 0.2) 100%);
+  }
+  @media (max-width: 899px) {
+    .sky-shade-left {
+      background: linear-gradient(180deg, rgba(10, 8, 34, 0.25) 0%, rgba(10, 8, 34, 0) 30%, rgba(10, 8, 34, 0.32) 60%, rgba(10, 8, 34, 0.55) 82%, rgba(10, 8, 34, 0.2) 100%);
+    }
+  }
+
+  /* Fine film grain, like a photograph */
+  .sky-grain {
+    position: absolute;
+    inset: -50%;
+    opacity: 0.12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* A soft moonlight halo behind the emblem */
+  .sky-moonglow {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 225, 240, 0.28), rgba(255, 180, 200, 0.08) 45%, transparent 70%);
+  }
+
+  /* Thin frame lines and "+" marks over the hero */
+  .frame-line-v,
+  .frame-line-h {
+    position: absolute;
+    background: rgba(245, 247, 252, 0.14);
+  }
+  .frame-line-v { top: 0; bottom: 0; width: 1px; transform-origin: top; }
+  .frame-line-h { left: 0; right: 0; height: 1px; transform-origin: left; }
+  .frame-plus {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    transform: translate(-50%, -50%);
+  }
+  .frame-plus::before,
+  .frame-plus::after {
+    content: "";
+    position: absolute;
+    background: #f5f7fc;
+  }
+  .frame-plus::before { left: 6px; top: 0; width: 1px; height: 13px; }
+  .frame-plus::after { top: 6px; left: 0; width: 13px; height: 1px; }
+
+  /* The ORELIX wordmark as a white shape (the logo file itself is chrome) */
+  .wordmark-shape {
+    background: #f5f7fc;
+    -webkit-mask-position: left center;
+    mask-position: left center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+
+@keyframes sky-grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -2%); }
+  60% { transform: translate(-2%, -4%); }
+  80% { transform: translate(4%, 2%); }
+}
+@keyframes sky-breathe {
+  50% { opacity: 0.7; transform: scale(1.06); }
+}
+@keyframes draw-v { from { transform: scaleY(0); } }
+@keyframes draw-h { from { transform: scaleX(0); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(28px); filter: blur(8px); } }
+@keyframes line-up { from { transform: translateY(105%); } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(16px); } }
+@keyframes scroll-drip {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+@keyframes online-ping {
+  70% { box-shadow: 0 0 0 8px rgba(47, 209, 122, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(47, 209, 122, 0); }
+}
+
+/* Entrance and ambient motion, only for visitors who haven't asked for less */
+@media (prefers-reduced-motion: no-preference) {
+  .sky-grain { animation: sky-grain 1.2s steps(6) infinite; }
+  .sky-moonglow { animation: sky-breathe 8s ease-in-out infinite; }
+  .anim-draw-v { animation: draw-v 1.6s 0.3s cubic-bezier(0.6, 0, 0.2, 1) both; }
+  .anim-draw-h { animation: draw-h 1.6s 0.5s cubic-bezier(0.6, 0, 0.2, 1) both; }
+  .anim-fade { animation: fade-in 0.8s both; }
+  .anim-rise { animation: rise-in 1.3s var(--ease-lux) both; }
+  .anim-line-up { animation: line-up 1s var(--ease-lux) both; }
+  .anim-slide { animation: slide-in 0.7s var(--ease-lux) both; }
+  .anim-drip { animation: scroll-drip 2s ease-in-out infinite; transform-origin: top; }
+  .anim-ping { animation: online-ping 2s infinite; }
+}
+
+/* Reveal on scroll (see ScrollReveal): only hidden once JavaScript has taken over */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s ease, transform 0.9s var(--ease-lux);
+  }
+  .js-reveal [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
   }
 }

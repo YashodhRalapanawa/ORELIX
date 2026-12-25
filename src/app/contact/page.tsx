@@ -27,7 +27,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero lines={["Let's talk about", "your next project."]}>
+      <PageHero label="Contact" lines={["Let's talk about", "your next project."]}>
         <p>Have an idea or a problem to solve? Reach us the way that suits you, or send a quick message.</p>
         <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-chrome">
           {TRUST.map((t) => (
@@ -43,7 +43,7 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:gap-16">
           {/* ═══════════ WAYS TO REACH US ═══════════ */}
           <div className="lg:col-span-5">
-            <h2 className="font-wide text-xl font-semibold text-chrome">Reach us directly</h2>
+            <h2 className="font-wide text-xl font-medium text-chrome">Reach us directly</h2>
             <ul className="mt-4 border-t border-line">
               <li>
                 <a href={c.whatsappHref} target="_blank" rel="noopener noreferrer" className={rowLink}>
@@ -96,7 +96,7 @@ export default function ContactPage() {
 
           {/* ═══════════ MESSAGE FORM ═══════════ */}
           <div className="rounded-2xl border border-line bg-panel/60 p-6 sm:p-9 lg:col-span-7">
-            <h2 className="font-wide text-xl font-semibold text-chrome">Send us a message</h2>
+            <h2 className="font-wide text-xl font-medium text-chrome">Send us a message</h2>
             <p className="mt-2 text-[15px] text-steel">
               Write it here, then send it through WhatsApp or your email app.
             </p>
@@ -108,7 +108,7 @@ export default function ContactPage() {
 
         {/* ═══════════ WHAT HAPPENS NEXT ═══════════ */}
         <div className="mx-auto mt-24 max-w-7xl px-6">
-          <h2 className="font-wide text-xl font-semibold text-chrome">What happens next</h2>
+          <h2 className="font-wide text-xl font-medium text-chrome">What happens next</h2>
           <ol className="mt-6 grid border-t border-line md:grid-cols-3">
             {NEXT_STEPS.map((step, i) => (
               <li
