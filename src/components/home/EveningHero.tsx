@@ -126,9 +126,12 @@ export default function EveningHero() {
             >
               WhatsApp
             </a>
-            <a href={contact.emailHref} className="rounded-full bg-white/10 px-3 py-1.5 text-chrome transition-colors hover:bg-white/20">
+            <Link
+              href="/contact#message-form"
+              className="rounded-full bg-white/10 px-3 py-1.5 text-chrome transition-colors hover:bg-white/20"
+            >
               Email
-            </a>
+            </Link>
             <a href={contact.phoneHref} className="rounded-full bg-white/10 px-3 py-1.5 text-chrome transition-colors hover:bg-white/20">
               Call
             </a>
